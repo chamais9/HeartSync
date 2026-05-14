@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>HeartSync v4 · 24 Screens</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+:root{--cr:#FBF5EC;--c2:#F2E8D8;--r:#C4632A;--rl:#FBF0E8;--rd:#8C3F18;--g:#3B6B4A;--gl:#E4EFEA;--n:#2A4878;--nl:#E8F0F8;--au:#C9871A;--al:#FDF4DC;--re:#C23434;--rel:#FAEAEA;--am:#D4820A;--aml:#FEF3DC;--amb:#E8C860;--jg:#E8C84C;--ja:#E89040;--jb:#0E0702;--tx:#1A1208;--mu:#7A6A52;--bd:#DDD0BC;--F:'Nunito',sans-serif;--S:'Playfair Display',serif}
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;overflow:hidden}.stage::-webkit-scrollbar{width:4px}.stage::-webkit-scrollbar-thumb{background:#2A1808;border-radius:2px}
+body{font-family:var(--F);background:#0A0604;display:flex;flex-direction:column}
+.bar{background:#080402;border-bottom:1px solid #1E1008;padding:7px 14px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.logo{display:flex;align-items:center;gap:8px}.lic{width:26px;height:26px;background:var(--r);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px}
+.lnm{font-family:var(--S);font-size:13px;font-weight:700;color:#fff}.lsb{font-size:8px;color:rgba(255,255,255,.3)}
+.bi{text-align:right}.bsc{font-size:9px;color:rgba(255,255,255,.3)}.bnm{font-size:11px;font-weight:800;color:#fff}
+.strip{background:#080402;border-bottom:1px solid #1E1008;padding:5px 8px;display:flex;align-items:center;overflow-x:auto;flex-shrink:0;gap:0;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.dw{display:flex;flex-direction:column;align-items:center;gap:1.5px;cursor:pointer;flex-shrink:0;padding:0 1.5px}
+.dot{width:8px;height:8px;border-radius:50%;background:#1E1008;transition:.2s}
+.dw.done .dot{background:var(--r);opacity:.4}.dw.act .dot{background:var(--r);transform:scale(1.5)}
+.dlb{font-size:5.5px;color:rgba(255,255,255,.2);white-space:nowrap;margin-top:1px}.dw.act .dlb{color:var(--r);font-weight:800}
+.sl{flex:1;height:1px;background:#1E1008;min-width:3px}.dw.done+.sl{background:rgba(196,99,42,.3)}
+.stage{flex:1;overflow-y:auto;display:flex;align-items:flex-start;justify-content:center;padding:12px;gap:16px}
+.stage::-webkit-scrollbar{display:none}
+.meta{width:210px;flex-shrink:0;padding-top:4px;display:flex;flex-direction:column;gap:7px}
+.mn{font-size:8px;font-weight:800;color:var(--r);text-transform:uppercase;letter-spacing:1px}
+.mt{font-family:var(--S);font-size:14px;font-weight:700;color:#fff;line-height:1.25}
+.md{font-size:9px;color:rgba(255,255,255,.38);line-height:1.6}
+.qi{background:#120702;border-left:3px solid var(--r);border-radius:0 6px 6px 0;padding:7px 9px;font-size:8.5px;color:rgba(255,255,255,.4);font-style:italic;line-height:1.5}
+.qi b{color:var(--r);font-style:normal}
+.nb{background:var(--r);color:#fff;font-size:7.5px;font-weight:800;padding:2px 7px;border-radius:20px;display:inline-block}
+.pw{display:flex;flex-direction:column;align-items:center;gap:6px}
+.plb{font-size:8px;font-weight:800;color:rgba(255,255,255,.2);text-transform:uppercase;letter-spacing:.5px}
+.ph{width:290px;height:630px;background:var(--cr);border-radius:44px;border:2.5px solid #0E0808;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.05);position:relative;flex-shrink:0}
+.ph::before{content:'';position:absolute;left:-4px;top:120px;width:3px;height:28px;background:#0E0808;border-radius:2px 0 0 2px}
+.ph::after{content:'';position:absolute;right:-4px;top:140px;width:3px;height:52px;background:#0E0808;border-radius:0 2px 2px 0}
+.pt{padding:5px 12px 0;flex-shrink:0}.isl{width:80px;height:20px;background:#0E0808;border-radius:10px;margin:0 auto 3px}
+.pb2{display:flex;justify-content:space-between;font-size:9.5px;font-weight:800;color:var(--tx)}
+.pc{flex:1;overflow-y:auto;padding:9px 12px;display:flex;flex-direction:column;gap:7px;min-height:0}
+.pc::-webkit-scrollbar{width:3px}.pc::-webkit-scrollbar-thumb{background:rgba(0,0,0,.15);border-radius:2px}.ph{cursor:default}
+.pnav{border-top:1.5px solid var(--bd);display:flex;justify-content:space-around;padding:4px 0 2px;background:#fff;flex-shrink:0}
+.ni{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:7.5px;color:var(--mu);padding:2px 4px;border-radius:6px;cursor:pointer}.ni.on{color:var(--r);background:var(--rl)}.nii{font-size:14px}
+.phi{width:72px;height:4px;background:#0E0808;border-radius:2px;margin:2px auto 4px;opacity:.1;flex-shrink:0}
+/* components */
+.ttl{font-family:var(--S);font-size:17px;font-weight:700;color:var(--tx);line-height:1.2}
+.sub{font-size:10.5px;color:var(--mu);line-height:1.5}
+.lbl{font-size:10px;color:var(--mu);font-weight:600}.val{font-size:11px;font-weight:700}
+.sh{font-size:9.5px;font-weight:800;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.card{background:#fff;border-radius:11px;padding:9px 11px;border:1px solid var(--bd)}
+.crow{display:flex;justify-content:space-between;align-items:center;padding:4px 0}.crow+.crow{border-top:1px solid var(--bd);margin-top:1px}
+.pill{font-size:9px;font-weight:800;padding:2px 8px;border-radius:20px;display:inline-block}
+.pg{background:var(--gl);color:var(--g)}.pr{background:var(--rel);color:var(--re)}.pa{background:var(--al);color:var(--au)}.pp{background:var(--rl);color:var(--rd)}.pn{background:var(--nl);color:var(--n)}.pam{background:var(--aml);color:var(--am)}
+.tog{width:40px;height:22px;border-radius:11px;position:relative;flex-shrink:0;cursor:pointer;transition:.2s}.tog.on{background:var(--g)}.tog.off{background:var(--bd)}
+.tog::after{content:'';position:absolute;width:18px;height:18px;background:#fff;border-radius:50%;top:2px;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:.2s}.tog.on::after{right:2px}.tog.off::after{left:2px}
+.rg{display:flex;gap:5px}.rb{border:1.5px solid var(--bd);border-radius:9px;padding:7px 8px;text-align:center;cursor:pointer;background:var(--c2);font-size:11px;font-weight:700;color:var(--mu);user-select:none;flex:1}.rb.on{border-color:var(--r);background:var(--rl);color:var(--rd)}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:6px}.r3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px}
+.stb{background:#fff;border-radius:9px;padding:7px 4px;text-align:center;border:1px solid var(--bd)}.stv{font-size:14px;font-weight:800}.stl{font-size:8px;color:var(--mu);font-weight:700;margin-top:1px}
+.btn{width:100%;padding:12px;border-radius:12px;border:none;font-family:var(--F);font-size:12.5px;font-weight:800;cursor:pointer;text-align:center}.btn+.btn{margin-top:5px}
+.bp{background:var(--r);color:#fff;box-shadow:0 3px 12px rgba(196,99,42,.3)}.bs{background:var(--g);color:#fff}.bn{background:var(--n);color:#fff}.bg{background:var(--c2);color:var(--mu);border:1.5px solid var(--bd)}
+.back{width:100%;padding:10px;border-radius:11px;border:1.5px solid var(--bd);background:var(--c2);font-family:var(--F);font-size:11.5px;font-weight:700;cursor:pointer;color:var(--tx);display:flex;align-items:center;justify-content:center;gap:5px}.back::before{content:'←';font-size:13px;color:var(--mu)}
+.msc{background:var(--rl);border-radius:11px;padding:8px 10px;border:1px solid #E8C4A8;display:flex;align-items:center;gap:7px}
+.mico{width:28px;height:28px;border-radius:50%;background:var(--r);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.mtxt{font-size:10.5px;font-weight:700;color:var(--rd);line-height:1.5}
+.reas{background:var(--gl);border-radius:8px;padding:7px 9px;font-size:10px;color:var(--g);font-weight:600;border:1px solid #B8D8C0;margin-top:3px;line-height:1.4}
+.spg{display:flex;gap:3px;margin-bottom:4px}.sp{flex:1;height:3.5px;border-radius:2px;background:var(--bd)}.sp.on{background:var(--r)}
+input[type=range]{width:100%;accent-color:var(--r)}
+.slv{text-align:center;font-size:12.5px;font-weight:800;color:var(--r);margin-top:4px}
+.nota{width:100%;border:1.5px solid var(--bd);border-radius:9px;padding:8px 10px;font-family:var(--F);font-size:11px;resize:none;background:var(--cr);color:var(--tx);min-height:60px;line-height:1.5}.nota:focus{outline:none;border-color:var(--r)}
+/* ECG */
+.ecg-wrap{width:100%;height:48px;overflow:hidden;position:relative;border-radius:10px}
+.ecg-inner{position:absolute;left:0;top:0;white-space:nowrap}
+
+/* rhythm sync bars */
+.rsb{width:4px;border-radius:2px;background:var(--r);animation:rsba .4s infinite alternate}
+.rsb:nth-child(1){height:8px}.rsb:nth-child(2){height:16px;animation-delay:.1s}.rsb:nth-child(3){height:12px;animation-delay:.05s}.rsb:nth-child(4){height:18px;animation-delay:.15s}.rsb:nth-child(5){height:10px;animation-delay:.08s}
+@keyframes rsba{0%{transform:scaleY(.3)}100%{transform:scaleY(1)}}
+/* jukebox simple */
+.jk-hd{background:linear-gradient(135deg,var(--r),#A03010);padding:14px;display:flex;align-items:center;gap:12px}
+.jk-art{width:58px;height:58px;border-radius:12px;background:linear-gradient(135deg,#2A1808,#6A3010);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;border:2px solid rgba(255,255,255,.2)}
+.jk-track{font-family:var(--S);font-size:15px;font-weight:700;color:#fff;line-height:1.2}
+.jk-artist{font-size:10px;color:rgba(255,255,255,.6);margin-top:2px}
+.jk-badge{font-size:9px;font-weight:700;background:rgba(255,255,255,.2);color:#fff;padding:2px 7px;border-radius:20px;display:inline-block;margin-top:4px}
+.jk-bar{height:4px;background:rgba(255,255,255,.2);border-radius:2px;margin:9px 0 3px}.jk-fill{height:100%;width:42%;background:rgba(255,255,255,.7);border-radius:2px}
+.jk-times{display:flex;justify-content:space-between;font-size:9px;color:rgba(255,255,255,.45)}
+.jk-ctrl{display:flex;justify-content:center;align-items:center;gap:16px;padding:13px;background:#FFF8EC}
+.jk-c{width:38px;height:38px;border-radius:50%;background:var(--c2);border:1.5px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer}
+.jk-play{width:54px;height:54px;background:var(--r);border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer;box-shadow:0 4px 14px rgba(196,99,42,.4)}
+.jk-eras{padding:0 13px 13px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.jk-era{border:2px solid var(--bd);border-radius:12px;padding:11px 10px;background:#fff;cursor:pointer;text-align:left;transition:.15s;display:flex;align-items:center;gap:9px}.jk-era.on{border-color:var(--r);background:var(--rl)}
+.jk-ei{font-size:22px;flex-shrink:0}.jk-en{font-size:12px;font-weight:800;color:var(--tx)}.jk-ed{font-size:9.5px;color:var(--mu);margin-top:1px}.jk-era.on .jk-en{color:var(--rd)}
+/* connect */
+.cstrip{background:#080402;border-radius:9px;padding:9px 10px;border:1px solid #1E1008;margin-bottom:6px}
+.csl{font-size:8.5px;font-weight:800;color:rgba(255,255,255,.28);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px}
+.csr{display:flex;align-items:center;justify-content:space-between;padding:4px 0}.csr+.csr{border-top:1px solid #140A02}
+.csn{font-size:11px;font-weight:700;color:rgba(255,255,255,.6)}.csb{padding:4px 10px;border-radius:7px;border:none;font-family:var(--F);font-size:9.5px;font-weight:800;cursor:pointer}
+.csc{background:var(--jg);color:var(--jb)}.csd{background:#102010;color:#5ECB80;font-size:8.5px}
+.jpl{display:flex;gap:5px;margin-bottom:8px;overflow-x:auto;scrollbar-width:none}.jpl::-webkit-scrollbar{display:none}
+.jpc{flex-shrink:0;width:68px;border-radius:9px;overflow:hidden;cursor:pointer;border:2px solid transparent;transition:.2s}.jpc.on{border-color:var(--jg)}
+.jpc-art{height:48px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.jpc-nm{background:#1A1008;padding:3px 4px;font-size:8px;font-weight:700;color:rgba(255,255,255,.6);text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.jpc.on .jpc-nm{color:var(--jg)}
+/* walk type */
+.wtype{border-radius:13px;padding:13px;border:2px solid var(--bd);background:#fff;cursor:pointer;margin-bottom:8px;transition:.15s}
+.wtype-hd{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.wtype-ico{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.wtype-nm{font-family:var(--S);font-size:15px;font-weight:700;color:var(--tx)}
+.wtype-tx{font-size:10.5px;color:var(--mu);line-height:1.5}
+.wmpl{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}.wmpill{font-size:9px;font-weight:700;padding:2px 8px;border-radius:20px;background:var(--c2);color:var(--mu);border:1px solid var(--bd)}
+/* goal */
+.gg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin:5px 0}
+.gb{border-radius:9px;padding:9px 5px;border:1.5px solid var(--bd);background:#fff;text-align:center;cursor:pointer;font-family:var(--F)}.gb.on{border-color:var(--r);background:var(--rl)}
+.gv{font-size:15px;font-weight:900;color:var(--tx)}.gl2{font-size:9px;color:var(--mu);font-weight:700;margin-top:1px}.gb.on .gv{color:var(--r)}
+/* map */
+.rmap{border-radius:12px;overflow:hidden;position:relative;flex-shrink:0}
+/* walk mode */
+.wmode{width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--bd);background:#fff;font-family:var(--F);cursor:pointer;text-align:left;display:flex;align-items:center;gap:10px;margin-bottom:7px}
+.wmode:hover{border-color:var(--r);background:var(--rl)}
+.wico{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;background:var(--rl)}
+.wnm{font-size:13px;font-weight:800;color:var(--tx)}.wsub{font-size:10px;color:var(--mu);font-weight:500;margin-top:2px}
+/* group walk */
+.gwmap{height:130px;background:linear-gradient(160deg,#ACCCC4,#8CBCB4);border-radius:13px;position:relative;overflow:hidden;flex-shrink:0}
+.gwmap svg{position:absolute;inset:0;width:100%;height:100%}
+.gwav{position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);width:42px;height:42px;border-radius:50%;background:var(--r);border:3px solid #fff;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+/* rsync */
+.rsbox{background:#080402;border-radius:10px;padding:8px 11px;border:1.5px solid var(--jg);display:flex;align-items:center;justify-content:space-between}
+.rsbpm{font-size:20px;font-weight:900;color:var(--jg);line-height:1}
+/* mini jb */
+.mjb{background:#160E02;border-radius:10px;padding:7px 10px;display:flex;align-items:center;gap:7px;border:1px solid #1E1008}
+.mrec{width:26px;height:26px;border-radius:50%;background:#1A1A1A;border:2px solid #333;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.mtr{font-size:10.5px;font-weight:700;color:var(--jg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mar2{font-size:8.5px;color:rgba(255,255,255,.25)}
+/* alert */
+.acard{border-radius:10px;padding:8px 11px;display:flex;align-items:flex-start;gap:8px;margin-bottom:5px;border:1.5px solid}
+/* sound match */
+.smcard{background:var(--gl);border-radius:12px;padding:10px 12px;display:flex;align-items:flex-start;gap:10px;border:1.5px solid var(--g);margin-bottom:6px;cursor:pointer}
+.smav{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#fff;flex-shrink:0}
+.smnm{font-size:12px;font-weight:800;color:var(--tx)}.smmu{font-size:9.5px;color:var(--mu);margin-top:1px}
+.smts{display:flex;gap:3px;margin-top:4px;flex-wrap:wrap}.smtg{font-size:8.5px;font-weight:700;padding:2px 7px;border-radius:20px;background:var(--gl);color:var(--g)}
+.hbox{background:var(--nl);border-radius:11px;padding:10px 12px;border:1px solid #B8CADC;margin-bottom:7px}
+/* how step */
+.hstep{display:flex;align-items:flex-start;gap:6px;margin-top:5px}
+.hsnum{width:18px;height:18px;border-radius:50%;background:var(--n);color:#fff;font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+/* story */
+.story{background:#fff;border-radius:10px;padding:9px 11px;border-left:3px solid var(--r);border:1px solid var(--bd);border-left:3px solid var(--r);margin-bottom:6px}
+/* wa */
+.wacard{background:#E8F8E8;border-radius:12px;padding:11px 13px;border:1.5px solid #A8D8A8}
+.waico{width:30px;height:30px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;font-size:16px}
+/* tip */
+.tip{background:#fff;border-radius:10px;padding:10px 11px;border-left:4px solid var(--au);border:1px solid var(--bd);border-left:4px solid var(--au);margin-bottom:6px}
+.tico{font-size:18px;margin-bottom:3px}.tit{font-size:11.5px;font-weight:800;color:var(--tx);margin-bottom:3px}.titx{font-size:10px;color:var(--mu);line-height:1.5}.tsig{font-size:9.5px;color:var(--n);font-weight:700;margin-top:4px}
+/* stats */
+.scards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:6px 0}
+.sc2{background:#fff;border-radius:10px;padding:9px 7px;text-align:center;border:1px solid var(--bd)}
+.sc2v{font-size:16px;font-weight:900;color:var(--tx);line-height:1}.sc2l{font-size:8.5px;color:var(--mu);font-weight:700;margin-top:2px}
+.hcardx{background:#fff;border-radius:12px;padding:11px 13px;border:1px solid var(--bd);margin-bottom:7px}
+.hcbars{display:flex;align-items:flex-end;gap:2px;height:50px;margin:6px 0}
+.hcb{flex:1;border-radius:2px;min-width:3px}
+/* strava stats grid */
+.sscard{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--bd);border-radius:11px;overflow:hidden;margin:8px 0}
+.sscell{background:#fff;padding:9px 11px}.ssv{font-size:18px;font-weight:900;color:var(--tx);line-height:1}.ssl{font-size:9px;color:var(--mu);font-weight:700;margin-top:2px;text-transform:uppercase}
+/* em */
+.em{background:linear-gradient(160deg,#580000,#981818);border-radius:12px;padding:11px;border:2px solid var(--re)}
+.emc{background:rgba(255,255,255,.1);border-radius:10px;padding:8px 10px;display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.13);margin-bottom:5px}
+.emav{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.17);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;flex-shrink:0}
+.emnm{font-size:11px;font-weight:800;color:#fff}.emrl{font-size:9px;color:rgba(255,255,255,.4)}
+.emcb{background:#FF3030;border:none;border-radius:7px;padding:5px 10px;font-family:var(--F);font-size:10.5px;font-weight:800;color:#fff;margin-left:auto;cursor:pointer;flex-shrink:0}
+/* cal */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cd{border-radius:7px;padding:4px 2px;text-align:center;background:var(--c2);border:1px solid transparent}.cd.dn{background:var(--gl);border-color:#B8D8C0}.cd.gp{background:var(--rl);border-color:#E8C4A8}.cd.td{border-color:var(--r);border-width:2px}
+.cdd{font-size:7.5px;font-weight:700;color:var(--mu)}.cdn{font-size:11px;font-weight:800;margin-top:1px}.cdot{width:4px;height:4px;border-radius:50%;margin:2px auto 0}
+.sc{display:none;flex-direction:column;align-items:center;gap:12px;width:100%}.sc.on{display:flex}
+.srow{display:flex;align-items:flex-start;gap:18px;width:100%}
+footer{background:#080402;border-top:1px solid #1E1008;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+.fb{padding:8px 16px;border-radius:9px;border:1.5px solid #1E1008;background:#120A02;font-family:var(--F);font-size:11.5px;font-weight:800;cursor:pointer;color:rgba(255,255,255,.45)}.fb.go{background:var(--r);color:#fff;border-color:var(--r)}.fb:disabled{opacity:.15;cursor:default}
+.fmd{font-size:10.5px;font-weight:700;color:rgba(255,255,255,.3)}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+<div class="bar"><div class="logo"><div class="lic">♥</div><div><div class="lnm">HeartSync</div><div class="lsb">v4 · 24 Screens · Heart+ECG · Live Alerts · Group Walk</div></div></div><div style="display:flex;align-items:center;gap:12px">
+  <div class="bi"><div class="bsc">Screen <span id="cn">1</span> of 24</div><div class="bnm" id="cnm">Welcome</div></div>
+  <button onclick="downloadScreen()" style="background:#1E1008;border:1.5px solid #2A1808;border-radius:9px;padding:7px 13px;font-family:var(--F);font-size:11px;font-weight:800;color:rgba(255,255,255,.6);cursor:pointer;display:flex;align-items:center;gap:5px;white-space:nowrap" title="Download current screen as PNG">📸 Save screen</button>
+</div></div>
+<div class="strip" id="strip"></div>
+<div class="stage" id="stage">
+
+<!-- S1 WELCOME -->
+<div class="sc on" id="s1"><div class="srow">
+<div class="meta"><div class="mn">Screen 1 · Welcome</div><div class="mt">Music-first impression</div><div class="md">Music positioned as the hero feature immediately. Reassurance before any data asked.</div><div class="nb">v4 — Music hero intro</div><div style="margin-top:6px;background:#120A04;border-radius:8px;padding:8px 10px;border:1px solid #1E1008">
+    <div style="font-size:7.5px;font-weight:800;color:var(--r);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Problem identified</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5;margin-bottom:6px">Participants felt hesitant to share personal details before understanding the app's value. Robert said "I'd want to see that thousands of people just like me use this safely before giving my details."</div>
+    <div style="font-size:7.5px;font-weight:800;color:var(--g);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Design solution</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5;margin-bottom:6px">Music is introduced as the hero feature immediately. Trust is built through social proof before any data is requested. Two paths: new vs returning user.</div>
+    <div style="font-size:7.5px;font-weight:800;color:var(--n);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Why this screen exists</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5">A cold profile form on screen 1 causes drop-off. Showing the app's personality and value first creates buy-in.</div>
+  </div>
+</div>
+<div class="pw"><div class="plb">📱 Mobile App</div>
+<div class="ph" style="background:var(--jb);border-color:#1E1008">
+  <div class="pt" style="background:var(--jb)"><div class="isl" style="background:#1E1008"></div><div class="pb2" style="color:var(--jg)"><span>9:41</span><span>84%</span></div></div>
+  <div class="pc" style="background:var(--jb);align-items:center;justify-content:center;text-align:center;gap:10px">
+    <div style="width:72px;height:72px;background:var(--r);border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:32px;box-shadow:0 6px 20px rgba(196,99,42,.5)">♥</div>
+    <div style="font-family:var(--S);font-size:24px;font-weight:700;color:#fff">HeartSync</div>
+    <div style="font-size:11px;color:rgba(255,255,255,.5)">Walk with music that moves with you.<br>Safe, connected, made for you.</div>
+    <div style="display:flex;gap:4px;justify-content:center;flex-wrap:wrap">
+      <span style="background:#1A1008;color:var(--jg);font-size:9px;font-weight:700;padding:3px 9px;border-radius:20px;border:1px solid #2A1808">🎵 Spotify & Apple Music</span>
+      <span style="background:#1A1008;color:var(--jg);font-size:9px;font-weight:700;padding:3px 9px;border-radius:20px;border:1px solid #2A1808">❤️ Heart monitoring</span>
+      <span style="background:#1A1008;color:var(--jg);font-size:9px;font-weight:700;padding:3px 9px;border-radius:20px;border:1px solid #2A1808">🎯 Rhythm Sync</span>
+      <span style="background:#1A1008;color:var(--jg);font-size:9px;font-weight:700;padding:3px 9px;border-radius:20px;border:1px solid #2A1808">🗺 Live track alerts</span>
+    </div>
+    <div style="background:rgba(255,255,255,.07);border-radius:10px;padding:9px 11px;border:1px solid rgba(255,255,255,.08);text-align:left;width:100%">
+      <div style="font-size:10.5px;font-weight:700;color:rgba(255,255,255,.7);margin-bottom:2px">✓ Trusted by thousands just like you</div>
+      <div style="font-size:9.5px;color:rgba(255,255,255,.35);line-height:1.5">Music adapts to your pace · Heart monitored every second · Doctor connected</div>
+    </div>
+    <button style="background:var(--jg);border:none;border-radius:12px;padding:13px;width:100%;font-family:var(--F);font-size:13px;font-weight:800;color:var(--jb);cursor:pointer" onclick="go(2)">I'm new — get started</button>
+    <button style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:11px;width:100%;font-family:var(--F);font-size:12px;font-weight:700;color:rgba(255,255,255,.5);cursor:pointer" onclick="go(5)">I already have an account</button>
+  </div>
+  <div class="phi"></div>
+</div></div></div></div>
+
+<!-- S2 PROFILE 1 -->
+<div class="sc" id="s2"><div class="srow">
+<div class="meta"><div class="mn">Screen 2 · Profile 1 of 3</div><div class="mt">About you</div><div class="md">Name, age, emergency contact, accessibility. All fits without scrolling.</div><div style="margin-top:6px;background:#120A04;border-radius:8px;padding:8px 10px;border:1px solid #1E1008">
+    <div style="font-size:7.5px;font-weight:800;color:var(--r);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Problem identified</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5;margin-bottom:6px">Robert said "The app doesn't actually know me — it just registered me." Standard sign-up forms collect only demographics, missing critical safety context like emergency contacts.</div>
+    <div style="font-size:7.5px;font-weight:800;color:var(--g);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Design solution</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5;margin-bottom:6px">Emergency contact collected from the very first step. Accessibility options at step 1. Feels like a conversation, not a form.</div>
+    <div style="font-size:7.5px;font-weight:800;color:var(--n);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Why this screen exists</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5">For a cardiac-aware app, the emergency contact is the most important safety feature. It must be captured before the first walk.</div>
+  </div>
+</div>
+<div class="pw"><div class="plb">📱 Mobile App</div>
+<div class="ph"><div class="pt"><div class="isl"></div><div class="pb2"><span>9:42</span><span>84%</span></div></div>
+<div class="pc">
+  <div class="spg"><div class="sp on"></div><div class="sp"></div><div class="sp"></div></div>
+  <div class="ttl">About you</div><div class="sub" style="margin-top:-3px">Step 1 of 3</div>
+  <div class="card"><div class="sh">Name & age</div>
+    <div style="background:var(--c2);border-radius:7px;padding:8px 10px;font-size:13px;font-weight:700;border:1.5px solid var(--bd);margin-bottom:6px">Robert</div>
+    <div class="rg"><div class="rb">65–69</div><div class="rb on">70–74</div><div class="rb">75–79</div><div class="rb">80+</div></div>
+    <div style="margin-top:6px"><div class="lbl" style="margin-bottom:3px">City</div><div style="background:var(--c2);border-radius:7px;padding:8px 10px;font-size:12.5px;font-weight:600;border:1.5px solid var(--bd)">Sydney, NSW</div></div>
+  </div>
+  <div class="card"><div class="sh">Emergency contact</div>
+    <div style="background:var(--c2);border-radius:7px;padding:8px 10px;font-size:12.5px;font-weight:700;border:1.5px solid var(--bd);margin-bottom:5px">Margaret (Daughter)</div>
+    <div style="background:var(--c2);border-radius:7px;padding:8px 10px;font-size:12.5px;font-weight:600;border:1.5px solid var(--bd)">+61 4XX XXX XXX</div>
+  </div>
+  <div class="card"><div class="sh">Accessibility</div>
+    <div class="crow"><span style="font-size:11.5px;font-weight:600">Large text</span><div class="tog on" onclick="this.classList.toggle('on');this.classList.toggle('off')"></div></div>
+    <div class="crow"><span style="font-size:11.5px;font-weight:600">Voice prompts</span><div class="tog on" onclick="this.classList.toggle('on');this.classList.toggle('off')"></div></div>
+  </div>
+  <button class="btn bp" onclick="go(3)">Continue →</button>
+</div><div class="phi"></div></div></div></div></div>
+
+<!-- S3 PROFILE 2 HEART -->
+<div class="sc" id="s3"><div class="srow">
+<div class="meta"><div class="mn">Screen 3 · Profile 2 of 3</div><div class="mt">Your heart situation</div><div class="md">Cardiac toggle + reassurance. Medications. Safe zone auto-adjusted. Doctor linked.</div><div class="qi"><b>Robert:</b> "Will ticking cardiac condition stop me?"</div><div style="margin-top:6px;background:#120A04;border-radius:8px;padding:8px 10px;border:1px solid #1E1008">
+    <div style="font-size:7.5px;font-weight:800;color:var(--r);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Problem identified</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5;margin-bottom:6px">Robert said "Ticking cardiac condition felt heavy — will it stop me doing things?" The fear that a health flag would restrict activity was a major barrier to engagement.</div>
+    <div style="font-size:7.5px;font-weight:800;color:var(--g);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Design solution</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5;margin-bottom:6px">Reassurance text directly under the cardiac toggle: "This won't limit what you can do." Beta-blocker adjustment is automatic and explained simply.</div>
+    <div style="font-size:7.5px;font-weight:800;color:var(--n);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Why this screen exists</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5">Without reassurance, users with cardiac conditions may not enable the monitoring feature — exactly the opposite of what keeps them safe.</div>
+  </div>
+</div>
+<div class="pw"><div class="plb">📱 Mobile App</div>
+<div class="ph"><div class="pt"><div class="isl"></div><div class="pb2"><span>9:43</span><span>84%</span></div></div>
+<div class="pc">
+  <div class="spg"><div class="sp on"></div><div class="sp on"></div><div class="sp"></div></div>
+  <div class="ttl">Your heart situation</div><div class="sub" style="margin-top:-3px">Step 2 of 3</div>
+  <div class="card">
+    <div class="crow"><div><div style="font-size:12.5px;font-weight:700">I have a cardiac condition</div><div class="lbl">Doctor-supervised exercise</div></div><div class="tog on" onclick="this.classList.toggle('on');this.classList.toggle('off')"></div></div>
+    <div class="reas">✓ This won't limit what you can do. It means we monitor your heart carefully and guide you calmly if anything changes.</div>
+    <div style="margin-top:7px"><div class="sh">Condition</div>
+    <div class="rg" id="cond-rg" style="flex-wrap:wrap;gap:4px"><div class="rb on" style="flex:none;padding:6px 9px;font-size:10.5px" onclick="selGroup(this,'cond-rg')">A-fib</div><div class="rb" style="flex:none;padding:6px 9px;font-size:10.5px" onclick="selGroup(this,'cond-rg')">Heart failure</div><div class="rb" style="flex:none;padding:6px 9px;font-size:10.5px" onclick="selGroup(this,'cond-rg')">Coronary</div><div class="rb" style="flex:none;padding:6px 9px;font-size:10.5px" onclick="selGroup(this,'cond-rg')">Other</div></div></div>
+  </div>
+  <div class="card"><div class="sh">Medications</div>
+    <div class="crow"><span style="font-size:11.5px;font-weight:600">Beta-blockers</span><div class="tog on" onclick="this.classList.toggle('on');this.classList.toggle('off')"></div></div>
+    <div style="background:var(--nl);border-radius:7px;padding:7px 9px;margin-top:5px;font-size:10px;color:var(--n)">ℹ️ Beta-blockers lower max HR — safe zone adjusted to 55–80 bpm.</div>
+  </div>
+  <div class="card" style="background:var(--gl);border-color:#B8D8C0">
+    <div class="sh" style="color:var(--g)">Safe zone — adjusted for you</div>
+    <div style="text-align:center;font-family:var(--S);font-size:21px;font-weight:700;color:var(--g);margin:3px 0">55 – 80 bpm</div>
+    <div style="height:6px;background:rgba(255,255,255,.5);border-radius:3px;position:relative;margin:3px 0"><div style="position:absolute;height:100%;left:30%;width:38%;background:var(--g);border-radius:3px"></div></div>
+    <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--g);font-weight:700"><span>40</span><span>Beta-blocker adjusted</span><span>120</span></div>
+  </div>
+  <div class="card"><div class="crow"><span class="lbl">Doctor</span><span class="val">Dr. Sarah Williams</span></div><div class="crow"><span style="font-size:11.5px;font-weight:600">Auto-send walk reports</span><div class="tog on" onclick="this.classList.toggle('on');this.classList.toggle('off')"></div></div></div>
+  <button class="btn bp" onclick="go(4)">Continue →</button>
+  <button class="back" onclick="go(2)">Go back</button>
+</div><div class="phi"></div></div></div></div></div>
+
+<!-- S4 PROFILE 3 MUSIC -->
+<div class="sc" id="s4"><div class="srow">
+<div class="meta"><div class="mn">Screen 4 · Profile 3 of 3</div><div class="mt">Your music — most important step</div><div class="md">Connect Spotify or Apple. Playlists switch when you switch service. Era selection powers Sound Match.</div><div class="nb">Fixed — Apple shows own playlists</div><div style="margin-top:6px;background:#120A04;border-radius:8px;padding:8px 10px;border:1px solid #1E1008">
+    <div style="font-size:7.5px;font-weight:800;color:var(--r);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Problem identified</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5;margin-bottom:6px">Robert asked "Can I connect my own Spotify? I have playlists I trust." Generic app music felt impersonal and would reduce engagement. Era selection was missing as a social matching tool.</div>
+    <div style="font-size:7.5px;font-weight:800;color:var(--g);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Design solution</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5;margin-bottom:6px">Spotify and Apple Music connection shows your actual playlists. Era selection (Big Band, Crooners etc.) powers Sound Match. Rhythm Sync and Sound Match are opted in here.</div>
+    <div style="font-size:7.5px;font-weight:800;color:var(--n);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Why this screen exists</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5">Music is HeartSync's central differentiator. Connecting a personal music service makes the first walk feel personal and familiar, not clinical.</div>
+  </div>
+</div>
+<div class="pw"><div class="plb">📱 Mobile App</div>
+<div class="ph">
+  <div class="pt"><div class="isl"></div><div class="pb2"><span>9:45</span><span>84%</span></div></div>
+  <div class="pc" style="gap:7px">
+    <div class="spg"><div class="sp on"></div><div class="sp on"></div><div class="sp on"></div></div>
+    <div style="font-family:var(--S);font-size:17px;font-weight:700;color:var(--tx)">🎵 Your music</div>
+    <div style="background:var(--c2);border-radius:9px;padding:9px 10px;border:1px solid var(--bd);margin-bottom:6px">
+      <div style="font-size:8.5px;font-weight:800;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px">Connect your music</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:4px 0"><span style="font-size:11px;font-weight:700;color:var(--tx)">🟢 Spotify</span><button class="csb csd" id="sp-btn" onclick="switchSource('spotify')">Connected ✓</button></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:4px 0;border-top:1px solid var(--bd)"><span style="font-size:11px;font-weight:700;color:var(--tx)">🍎 Apple Music</span><button class="csb csc" id="am-btn" onclick="switchSource('apple')">Connect</button></div>
+    </div>
+    <div style="background:var(--c2);border-radius:10px;padding:9px 10px;border:1px solid var(--bd)" id="pl-block">
+      <div style="font-size:8.5px;font-weight:800;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px" id="pl-label">Your Spotify playlists</div>
+      <div class="jpl" id="pl-tiles">
+        <div class="jpc on"><div class="jpc-art" style="background:linear-gradient(135deg,#2A1808,#6A3010)">🎷</div><div class="jpc-nm">Sinatra Walks</div></div>
+        <div class="jpc"><div class="jpc-art" style="background:linear-gradient(135deg,#0A1828,#1A3858)">🎤</div><div class="jpc-nm">Easy Sunday</div></div>
+        <div class="jpc"><div class="jpc-art" style="background:linear-gradient(135deg,#0A1A0A,#1A4A1A)">🌿</div><div class="jpc-nm">Nature Walk</div></div>
+        <div class="jpc"><div class="jpc-art" style="background:linear-gradient(135deg,#1A0A28,#3A1A58)">🎸</div><div class="jpc-nm">My 60s Mix</div></div>
+      </div>
+    </div>
+    <div style="background:var(--c2);border-radius:10px;padding:9px 10px;border:1px solid var(--bd)">
+      <div style="font-size:8.5px;font-weight:800;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px">Pick your era — powers Sound Match</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px">
+        <div style="border:2px solid var(--r);border-radius:10px;padding:9px;background:var(--rl);cursor:pointer;display:flex;align-items:center;gap:8px"><span style="font-size:20px">🎷</span><div><div style="font-size:11px;font-weight:800;color:var(--rd)">Big Band</div><div style="font-size:8.5px;color:var(--mu)">1930s–50s</div></div></div>
+        <div style="border:1.5px solid var(--bd);border-radius:10px;padding:9px;background:var(--c2);cursor:pointer;display:flex;align-items:center;gap:8px"><span style="font-size:20px">🎤</span><div><div style="font-size:11px;font-weight:800;color:var(--mu)">Crooners</div><div style="font-size:8.5px;color:var(--mu)">Sinatra era</div></div></div>
+        <div style="border:1.5px solid var(--bd);border-radius:10px;padding:9px;background:var(--c2);cursor:pointer;display:flex;align-items:center;gap:8px"><span style="font-size:20px">🎸</span><div><div style="font-size:11px;font-weight:800;color:var(--mu)">60s & 70s</div><div style="font-size:8.5px;color:var(--mu)">Beatles era</div></div></div>
+        <div style="border:1.5px solid var(--bd);border-radius:10px;padding:9px;background:var(--c2);cursor:pointer;display:flex;align-items:center;gap:8px"><span style="font-size:20px">🎻</span><div><div style="font-size:11px;font-weight:800;color:var(--mu)">Classical</div><div style="font-size:8.5px;color:var(--mu)">Mozart · Bach</div></div></div>
+      </div>
+    </div>
+    <div style="background:var(--c2);border-radius:10px;padding:9px 11px;border:1px solid var(--bd)">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0"><div><div style="font-size:11.5px;font-weight:700;color:var(--r)">🎯 Rhythm Sync</div><div style="font-size:9px;color:var(--mu)">Music BPM matches step cadence</div></div><div class="tog on" onclick="this.classList.toggle('on');this.classList.toggle('off')"></div></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-top:1px solid #140A02"><div><div style="font-size:11.5px;font-weight:700;color:var(--n)">🎯 Sound Match</div><div style="font-size:9px;color:var(--mu)">Find walkers with same music era</div></div><div class="tog on" onclick="this.classList.toggle('on');this.classList.toggle('off')"></div></div>
+    </div>
+    <button class="btn bp" onclick="go(5)">Start using HeartSync →</button>
+  </div>
+  <div class="phi" style="background:var(--jg);opacity:.15"></div>
+</div></div></div></div>
+
+<!-- S5 HOME -->
+<div class="sc" id="s5"><div class="srow">
+<div class="meta"><div class="mn">Screen 5 · Home Dashboard</div><div class="mt">Music-first · Soft language · Live alert preview</div><div class="md">Now Playing widget on home. Soft nudge. Terrain in route card. Live alert preview. Sound Match shown.</div><div style="margin-top:6px;background:#120A04;border-radius:8px;padding:8px 10px;border:1px solid #1E1008">
+    <div style="font-size:7.5px;font-weight:800;color:var(--r);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Problem identified</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5;margin-bottom:6px">Participant 1 said "barriers include unsafe or unknown conditions." Participant 3 said "uncertainty" was the main barrier. A generic home screen with no conditions context would leave these fears unaddressed.</div>
+    <div style="font-size:7.5px;font-weight:800;color:var(--g);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Design solution</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5;margin-bottom:6px">Now Playing widget shows music on home screen. Terrain detail in route card: "Flat 1.5km → incline." Live alert preview. Sound Match preview. Soft nudge language — not "Let's go!"</div>
+    <div style="font-size:7.5px;font-weight:800;color:var(--n);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Why this screen exists</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5">The home screen must immediately address the two main barriers: unknown conditions and fear of pushing too hard. Every element is designed to reduce those specific fears.</div>
+  </div>
+</div>
+<div class="pw"><div class="plb">📱 Mobile App</div>
+<div class="ph"><div class="pt"><div class="isl"></div><div class="pb2"><span>8:07</span><span>91%</span></div></div>
+<div class="pc">
+  <div style="font-family:var(--S);font-size:18px;font-weight:700;line-height:1.2">Good morning,<br>Robert ☀️</div>
+  <div class="msc"><div class="mico">♥</div><div class="mtxt">"Coastal path is flat and clear. Might be a good morning for a gentle walk. 💚"</div></div>
+  <div class="mjb" style="border:1.5px solid var(--jg)"><div class="mrec" style="display:flex;align-items:center;justify-content:center"><div style="width:8px;height:8px;border-radius:50%;background:var(--jg)"></div></div><div style="flex:1;min-width:0"><div class="mtr">Fly Me to the Moon — Sinatra</div><div class="mar2">🎵 Your Spotify · Big Band era</div></div><div style="font-size:11px;font-weight:700;color:var(--jg)">▶</div></div>
+  <div class="card">
+    <div class="sh">Today's conditions</div>
+    <div class="crow"><span class="lbl">🌤 Weather</span><span class="pill pg">Clear · 20°C</span></div>
+    <div class="crow"><span class="lbl">📍 Route</span><span style="font-size:10.5px;font-weight:700;color:var(--g)">Flat 1.5km → incline</span></div>
+    <div class="crow"><span class="lbl">⚠️ Track alert</span><span style="font-size:10px;color:var(--am);font-weight:700;cursor:pointer" onclick="go(8)">1 report · Tap map →</span></div>
+    <div class="crow"><span class="lbl">🎯 Sound Match</span><span style="font-size:10px;color:var(--n);font-weight:700">2 Big Band nearby</span></div>
+  </div>
+  <div class="card"><div class="crow"><span class="lbl">🔥 Streak</span><span class="val">7 days!</span></div><div class="crow"><span class="lbl">Last mood</span><span class="val">Felt energised · Sat</span></div></div>
+  <button class="btn bp" style="font-size:14px;padding:13px" onclick="go(6)">Start Walk →</button>
+  <div style="display:flex;gap:5px"><button class="btn bg" style="flex:1;font-size:11px" onclick="go(9)">🎵 Music</button><button class="btn bg" style="flex:1;font-size:11px" onclick="go(8)">🗺 Map</button></div>
+</div>
+<div class="pnav"><div class="ni on"><div class="nii">🏠</div><span>Home</span></div><div class="ni" onclick="go(9)"><div class="nii">🎵</div><span>Music</span></div><div class="ni" onclick="go(21)"><div class="nii">👥</div><span>Social</span></div><div class="ni" onclick="go(24)"><div class="nii">📅</div><span>Plan</span></div></div>
+<div class="phi"></div></div></div></div></div>
+
+<!-- S6 WALK TYPE -->
+<div class="sc" id="s6"><div class="srow">
+<div class="meta"><div class="mn">Screen 6 · Walk Type</div><div class="mt">Calm vs Active Walk</div><div class="md">Two walk modes. Each shows music personality. Active unlocks Rhythm Sync and goal setting.</div><div style="margin-top:6px;background:#120A04;border-radius:8px;padding:8px 10px;border:1px solid #1E1008">
+    <div style="font-size:7.5px;font-weight:800;color:var(--r);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Problem identified</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5;margin-bottom:6px">Research found that people with cardiac conditions walk for different reasons on different days. A single walk mode doesn't match varying energy levels or goals. Music felt disconnected from walk intent.</div>
+    <div style="font-size:7.5px;font-weight:800;color:var(--g);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Design solution</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5;margin-bottom:6px">Calm Walk uses gentle era music, targets lower HR. Active Walk enables Rhythm Sync and goal setting, uses uptempo music. Each mode shows its music genre preview.</div>
+    <div style="font-size:7.5px;font-weight:800;color:var(--n);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Why this screen exists</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5">Matching the walk type to music and HR targets means every walk is purposeful. This is the core innovation: music and safety working together.</div>
+  </div>
+</div>
+<div class="pw"><div class="plb">📱 Mobile App</div>
+<div class="ph"><div class="pt"><div class="isl"></div><div class="pb2"><span>8:08</span><span>91%</span></div></div>
+<div class="pc">
+  <div class="ttl">What kind of walk today?</div>
+  <div class="sub" style="margin-top:-3px">Your choice shapes your music and pace</div>
+  <div style="height:4px"></div>
+  <div class="wtype" onclick="go(8)">
+    <div class="wtype-hd"><div class="wtype-ico" style="background:var(--gl)">🌿</div><div><div class="wtype-nm">Calm Walk</div></div></div>
+    <div class="wtype-tx">Let the music ease you into the morning. No targets, no pressure — just you, the path and good music.</div>
+    <div class="wmpl"><span class="wmpill">🎷 Big Band</span><span class="wmpill">🎤 Crooners</span><span class="wmpill">🌊 Ocean sounds</span></div>
+    <div style="font-size:10px;color:var(--mu);margin-top:5px">❤️ HR target: lower end of safe zone</div>
+  </div>
+  <div class="wtype" onclick="go(7)">
+    <div class="wtype-hd"><div class="wtype-ico" style="background:var(--rl)">🎯</div><div><div class="wtype-nm">Active Walk</div><span style="font-size:9px;font-weight:700;background:var(--rl);color:var(--rd);padding:2px 7px;border-radius:20px;margin-left:6px">Rhythm Sync</span></div></div>
+    <div class="wtype-tx">Set a goal. Music BPM syncs to your step cadence — the rhythm drives your pace naturally.</div>
+    <div class="wmpl"><span class="wmpill">🎸 60s Classics</span><span class="wmpill">🎷 Uptempo Swing</span></div>
+    <div style="font-size:10px;color:var(--r);font-weight:600;margin-top:5px">🎯 Rhythm Sync active · Set your goal →</div>
+  </div>
+  <button class="back" onclick="go(5)">Go back</button>
+</div><div class="pnav"><div class="ni on" onclick="go(5)"><div class="nii">🏠</div><span>Home</span></div><div class="ni" onclick="go(9)"><div class="nii">🎵</div><span>Music</span></div><div class="ni" onclick="go(21)"><div class="nii">👥</div><span>Social</span></div><div class="ni" onclick="go(24)"><div class="nii">📅</div><span>Plan</span></div></div>
+<div class="phi"></div></div></div></div></div>
+
+<!-- S7 GOAL SETTING -->
+<div class="sc" id="s7"><div class="srow">
+<div class="meta"><div class="mn">Screen 7 · Goal Setting</div><div class="mt">Active Walk · Set goal · Rhythm Sync</div><div class="md">Set distance or time target. Rhythm Sync explained clearly. Safety always active.</div><div style="margin-top:6px;background:#120A04;border-radius:8px;padding:8px 10px;border:1px solid #1E1008">
+    <div style="font-size:7.5px;font-weight:800;color:var(--r);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Problem identified</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5;margin-bottom:6px">For goal-oriented walkers, having no target led to aimless walks that were easy to cut short. But imposing goals on a cardiac patient without safety guardrails is dangerous.</div>
+    <div style="font-size:7.5px;font-weight:800;color:var(--g);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Design solution</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5;margin-bottom:6px">User sets distance OR time target. Rhythm Sync explained clearly — music BPM matches step cadence. Crucially: safety is stated to always remain active even during Active Walk.</div>
+    <div style="font-size:7.5px;font-weight:800;color:var(--n);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Why this screen exists</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5">Goal setting increases motivation and consistency. The Rhythm Sync feature uses music as a pacing tool — scientifically proven to improve walking cadence consistency.</div>
+  </div>
+</div>
+<div class="pw"><div class="plb">📱 Mobile App</div>
+<div class="ph"><div class="pt"><div class="isl"></div><div class="pb2"><span>8:09</span><span>91%</span></div></div>
+<div class="pc">
+  <div class="ttl">Set your goal</div><div class="sub" style="margin-top:-3px">Active Walk · Rhythm Sync active</div>
+  <div class="card"><div class="sh">Goal type</div>
+    <div class="rg"><div class="rb on" id="gt-dist" onclick="switchGoalType('dist')">📍 Distance</div><div class="rb" id="gt-time" onclick="switchGoalType('time')">⏱ Time</div></div>
+    <div id="goals-dist" style="margin-top:8px"><div class="sh" style="margin-bottom:4px">How far?</div>
+    <div class="gg">
+      <div class="gb" onclick="selGoalBtn(this)"><div class="gv">1km</div><div class="gl2">~12 min</div></div>
+      <div class="gb on" onclick="selGoalBtn(this)"><div class="gv">1.5km</div><div class="gl2">~18 min</div></div>
+      <div class="gb" onclick="selGoalBtn(this)"><div class="gv">2km</div><div class="gl2">~24 min</div></div>
+    </div></div>
+    <div id="goals-time" style="display:none;margin-top:8px"><div class="sh" style="margin-bottom:4px">How long?</div>
+    <div class="gg">
+      <div class="gb" onclick="selGoalBtn(this)"><div class="gv">20</div><div class="gl2">minutes</div></div>
+      <div class="gb on" onclick="selGoalBtn(this)"><div class="gv">30</div><div class="gl2">minutes</div></div>
+      <div class="gb" onclick="selGoalBtn(this)"><div class="gv">45</div><div class="gl2">minutes</div></div>
+    </div></div>
+  </div>
+  <div class="rsbox"><div><div style="font-size:12px;font-weight:800;color:var(--jg)">🎯 Rhythm Sync</div><div style="font-size:9.5px;color:rgba(255,255,255,.4);margin-top:2px">Music BPM matches your steps. Walk faster → music speeds up naturally.</div><div class="rsbpm" style="margin-top:5px">96 <span style="font-size:10px;color:rgba(255,255,255,.3);font-weight:500">BPM for your target</span></div></div><div style="display:flex;gap:2px;align-items:flex-end;height:18px"><div class="rsb"></div><div class="rsb"></div><div class="rsb"></div><div class="rsb"></div><div class="rsb"></div></div></div>
+  <div class="card" style="background:var(--rl);border-color:#E8C4A8;padding:9px 11px"><div style="font-size:10.5px;font-weight:700;color:var(--rd)">❤️ Safety always active</div><div style="font-size:10px;color:var(--mu);margin-top:2px;line-height:1.4">If HR rises above 80 bpm, music slows, amber alert fires, goal is paused — not abandoned.</div></div>
+  <button class="btn bp" onclick="go(8)">Set goal & check route →</button>
+  <button class="back" onclick="go(6)">Go back</button>
+</div><div class="pnav"><div class="ni on" onclick="go(5)"><div class="nii">🏠</div><span>Home</span></div><div class="ni" onclick="go(9)"><div class="nii">🎵</div><span>Music</span></div><div class="ni" onclick="go(21)"><div class="nii">👥</div><span>Social</span></div><div class="ni" onclick="go(24)"><div class="nii">📅</div><span>Plan</span></div></div>
+<div class="phi"></div></div></div></div></div>
+
+<!-- S8 SAFETY MAP — REALISTIC + LIVE ALERTS -->
+<div class="sc" id="s8"><div class="srow">
+<div class="meta"><div class="mn">Screen 8 · Safety Map</div><div class="mt">Realistic map · Live alerts · Like Google Maps</div><div class="md">Real-looking map with roads, buildings, harbour. Live alert pins from other walkers. Tap a pin to read. Report your own. Like Google Maps accident reporting.</div><div class="nb">Major redesign</div><div class="qi"><b>How alerts work:</b> Walkers on the track post conditions. Confirmed by others → more prominent. Expires 2 hours automatically.</div><div style="margin-top:6px;background:#120A04;border-radius:8px;padding:8px 10px;border:1px solid #1E1008">
+    <div style="font-size:7.5px;font-weight:800;color:var(--r);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Problem identified</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5;margin-bottom:6px">Participant 1 said "safe, interesting tracks and better information about track conditions" could enhance the experience. Participants didn't know if paths were safe or flat enough before committing to a walk.</div>
+    <div style="font-size:7.5px;font-weight:800;color:var(--g);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Design solution</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5;margin-bottom:6px">Realistic map with drawn route, distance markers, terrain callouts. Live alert pins like Google Maps: wet path, obstacles, all clear. Report button for walkers to post conditions.</div>
+    <div style="font-size:7.5px;font-weight:800;color:var(--n);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Why this screen exists</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5">Knowing the path is safe before leaving home removes the single biggest barrier identified in research. Live crowd-sourced alerts make this real-time, not static.</div>
+  </div>
+</div>
+<div class="pw"><div class="plb">📱 Mobile App</div>
+<div class="ph"><div class="pt"><div class="isl"></div><div class="pb2"><span>8:10</span><span>91%</span></div></div>
+<div class="pc">
+  <div class="ttl">Coastal Path — Live View</div>
+  <!-- Realistic map SVG -->
+  <div class="rmap" style="height:148px">
+    <svg viewBox="0 0 286 148" xmlns="http://www.w3.org/2000/svg">
+      <rect width="286" height="148" fill="#ECE8E0"/>
+      <rect x="0" y="27" width="286" height="5" fill="#fff" opacity=".9"/>
+      <rect x="0" y="57" width="286" height="4" fill="#fff" opacity=".85"/>
+      <rect x="0" y="87" width="190" height="3" fill="#fff" opacity=".75"/>
+      <rect x="32" y="0" width="4" height="92" fill="#fff" opacity=".85"/>
+      <rect x="77" y="0" width="3" height="92" fill="#fff" opacity=".8"/>
+      <rect x="137" y="0" width="3" height="60" fill="#fff" opacity=".78"/>
+      <rect x="182" y="0" width="3" height="92" fill="#fff" opacity=".8"/>
+      <rect x="0" y="42" width="286" height="2" fill="#fff" opacity=".5"/>
+      <rect x="0" y="72" width="200" height="2" fill="#fff" opacity=".5"/>
+      <rect x="53" y="0" width="2" height="62" fill="#fff" opacity=".5"/>
+      <rect x="108" y="0" width="2" height="62" fill="#fff" opacity=".5"/>
+      <rect x="4" y="4" width="23" height="19" rx="1" fill="#D8D2CA"/><rect x="4" y="30" width="23" height="9" rx="1" fill="#D8D2CA"/><rect x="4" y="44" width="23" height="10" rx="1" fill="#D8D2CA"/><rect x="4" y="60" width="23" height="24" rx="1" fill="#D8D2CA"/>
+      <rect x="37" y="4" width="33" height="19" rx="1" fill="#D8D2CA"/><rect x="37" y="30" width="14" height="9" rx="1" fill="#D8D2CA"/><rect x="55" y="30" width="15" height="9" rx="1" fill="#D8D2CA"/><rect x="37" y="44" width="33" height="10" rx="1" fill="#D8D2CA"/><rect x="37" y="60" width="33" height="24" rx="1" fill="#D8D2CA"/>
+      <rect x="81" y="4" width="52" height="50" rx="2" fill="#C8DCC0"/>
+      <circle cx="96" cy="18" r="5" fill="#A8C8A0" opacity=".6"/><circle cx="118" cy="27" r="6" fill="#A8C8A0" opacity=".5"/><circle cx="107" cy="42" r="4" fill="#A8C8A0" opacity=".6"/>
+      <text x="85" y="59" font-size="5.5" fill="#5A8040" font-weight="700" opacity=".7">Coastal Park</text>
+      <rect x="141" y="4" width="35" height="19" rx="1" fill="#D8D2CA"/><rect x="141" y="30" width="16" height="24" rx="1" fill="#D8D2CA"/><rect x="141" y="60" width="35" height="24" rx="1" fill="#D8D2CA"/>
+      <rect x="186" y="4" width="92" height="19" rx="1" fill="#D8D2CA"/><rect x="186" y="30" width="42" height="24" rx="1" fill="#D8D2CA"/><rect x="232" y="30" width="46" height="24" rx="1" fill="#D8D2CA"/><rect x="186" y="60" width="92" height="24" rx="1" fill="#D8D2CA"/>
+      <text x="5" y="25" font-size="4.5" fill="rgba(60,50,40,.5)">Beach Rd</text><text x="5" y="55" font-size="4.5" fill="rgba(60,50,40,.5)">Marine Dr</text><text x="184" y="25" font-size="4.5" fill="rgba(60,50,40,.5)">Harbour St</text>
+      <rect x="0" y="91" width="286" height="6" fill="#D0BC88" opacity=".65"/>
+      <path fill="#9EC4D4" d="M0,96 Q72,92 145,90 Q218,88 286,85 L286,148 L0,148 Z"/>
+      <path stroke="#80A8BC" stroke-width=".5" fill="none" opacity=".4" d="M0,106 Q50,104 100,105 Q150,106 200,104 Q240,102 286,103"/>
+      <path stroke="#80A8BC" stroke-width=".5" fill="none" opacity=".3" d="M0,118 Q60,116 120,118 Q180,120 240,117 Q265,116 286,117"/>
+      <text x="95" y="123" font-size="8" fill="rgba(40,80,100,.55)" font-style="italic">Sydney Harbour</text>
+      <path stroke="#C0A870" stroke-width="7" fill="none" opacity=".4" stroke-linecap="round" d="M8,95 Q55,91 112,89 Q172,87 224,85 Q252,84 278,82"/>
+      <!-- Route -->
+      <path stroke="#C4632A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M15,95 Q55,91 112,89 Q165,87 220,85 Q250,84 275,82"/>
+      <!-- START -->
+      <circle cx="15" cy="95" r="8" fill="#1A1208"/><text x="11" y="98.5" font-size="6.5" fill="#fff" font-weight="700">S</text>
+      <!-- END -->
+      <circle cx="275" cy="82" r="7" fill="#C4632A"/><text x="271" y="85.5" font-size="6.5" fill="#fff" font-weight="700">E</text>
+      <!-- Current position -->
+      <circle cx="108" cy="89" r="11" fill="#C4632A" opacity=".18"/><circle cx="108" cy="89" r="8" fill="#C4632A"/><circle cx="108" cy="89" r="4" fill="#fff"/>
+      <!-- Distance markers -->
+      <circle cx="68" cy="91" r="4" fill="#fff" stroke="#C4632A" stroke-width="1.5"/>
+      <rect x="53" y="80" width="22" height="8" rx="3" fill="white" opacity=".92"/><text x="56" y="86.5" font-size="5.5" fill="#3B6B4A" font-weight="700">500m</text>
+      <circle cx="165" cy="87" r="4" fill="#fff" stroke="#C4632A" stroke-width="1.5"/>
+      <rect x="150" y="77" width="22" height="8" rx="3" fill="white" opacity=".92"/><text x="153" y="83.5" font-size="5.5" fill="#3B6B4A" font-weight="700">1.0km</text>
+      <!-- Terrain callout -->
+      <rect x="196" y="68" width="52" height="10" rx="3" fill="white" opacity=".92"/><text x="199" y="75.5" font-size="5.5" fill="#8C3F18" font-weight="700">↑ gentle incline</text>
+      <!-- LIVE ALERT PINS -->
+      <g onclick="showAlert()" style="cursor:pointer">
+        <circle cx="44" cy="91" r="9" fill="#D4820A" stroke="#fff" stroke-width="1.5"/>
+        <text x="39.5" y="95" font-size="9">⚠️</text>
+      </g>
+      <g style="cursor:pointer">
+        <circle cx="190" cy="85" r="9" fill="#3B6B4A" stroke="#fff" stroke-width="1.5"/>
+        <text x="185.5" y="89" font-size="9">✅</text>
+      </g>
+      <!-- Sound Match walkers -->
+      <circle cx="135" cy="89" r="9" fill="#C4632A" opacity=".9"/><text x="131" y="92.5" font-size="6.5" fill="#fff" font-weight="700">M</text>
+      <text x="122" y="79" font-size="6.5" fill="#C4632A" font-weight="700">🎷</text>
+      <circle cx="205" cy="85" r="7" fill="#6A6A8A" opacity=".7"/>
+    </svg>
+  </div>
+  <!-- Legend -->
+  <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:9px;color:var(--mu)">
+    <span>🟠 Route</span><span style="color:var(--am)">⚠️ Hazard report</span><span style="color:var(--g)">✅ All clear</span><span style="color:var(--r)">● Sound Match</span>
+  </div>
+  <!-- Alert cards -->
+  <div id="alertbox" style="display:none">
+    <div class="acard" style="background:var(--aml);border-color:var(--am)">
+      <div style="font-size:18px">⚠️</div>
+      <div style="flex:1"><div style="font-size:11px;font-weight:800;color:var(--am)">Wet / slippery at 300m</div><div style="font-size:9.5px;color:var(--mu);line-height:1.4">Path wet near rock steps. Reported 22 min ago by Sarah.</div>
+      <div style="font-size:8.5px;font-weight:700;color:var(--am);margin-top:3px">✓ 3 walkers confirmed this</div>
+      <div style="display:flex;gap:5px;margin-top:5px">
+        <button style="background:var(--am);border:none;border-radius:7px;padding:4px 10px;font-family:var(--F);font-size:10px;font-weight:700;color:#fff;cursor:pointer">Still true</button>
+        <button style="background:var(--c2);border:1px solid var(--bd);border-radius:7px;padding:4px 10px;font-family:var(--F);font-size:10px;font-weight:700;color:var(--mu);cursor:pointer" onclick="document.getElementById('alertbox').style.display='none'">No longer true</button>
+      </div></div>
+    </div>
+  </div>
+  <div class="acard" style="background:var(--gl);border-color:var(--g)">
+    <div style="font-size:18px">✅</div>
+    <div style="flex:1"><div style="font-size:11px;font-weight:800;color:var(--g)">Path clear at 1.2km</div><div style="font-size:9.5px;color:var(--mu);line-height:1.4">Good surface, dry, no obstacles. 8 min ago by Margaret. ✓ 5 walkers confirmed.</div></div>
+  </div>
+  <!-- Report button -->
+  <div style="display:flex;gap:7px;align-items:center">
+    <button style="background:#fff;border:1.5px solid var(--bd);border-radius:9px;padding:7px 11px;font-family:var(--F);font-size:11px;font-weight:700;color:var(--tx);cursor:pointer;display:flex;align-items:center;gap:5px" onclick="toggleReport()">📍 Report a condition</button>
+    <div style="font-size:10px;color:var(--mu);flex:1">Like Google Maps — help others</div>
+  </div>
+  <div id="reportbox" style="display:none">
+    <div class="card" style="padding:10px 12px">
+      <div class="sh">What are you reporting?</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:5px">
+        <button style="background:var(--aml);border:1.5px solid var(--am);border-radius:9px;padding:8px;font-family:var(--F);font-size:10.5px;font-weight:700;color:var(--am);cursor:pointer">🌊 Wet / slippery</button>
+        <button style="background:var(--rel);border:1.5px solid var(--re);border-radius:9px;padding:8px;font-family:var(--F);font-size:10.5px;font-weight:700;color:var(--re);cursor:pointer">🪨 Obstacle</button>
+        <button style="background:var(--rel);border:1.5px solid var(--re);border-radius:9px;padding:8px;font-family:var(--F);font-size:10.5px;font-weight:700;color:var(--re);cursor:pointer">🚧 Path closed</button>
+        <button style="background:var(--gl);border:1.5px solid var(--g);border-radius:9px;padding:8px;font-family:var(--F);font-size:10.5px;font-weight:700;color:var(--g);cursor:pointer">✅ All clear</button>
+      </div>
+      <div style="font-size:9.5px;color:var(--mu);margin-top:7px;text-align:center">Location added automatically · Expires in 2 hours</div>
+    </div>
+  </div>
+  <button class="btn bp" onclick="go(9)">Looks good — choose music →</button>
+  <button class="back" onclick="go(6)">Go back</button>
+</div><div class="pnav"><div class="ni" onclick="go(5)"><div class="nii">🏠</div><span>Home</span></div><div class="ni on" onclick="go(9)"><div class="nii">🎵</div><span>Music</span></div><div class="ni" onclick="go(21)"><div class="nii">👥</div><span>Social</span></div><div class="ni" onclick="go(24)"><div class="nii">📅</div><span>Plan</span></div></div>
+<div class="phi"></div></div></div></div></div>
+
+<!-- S9 JUKEBOX SIMPLE LIGHT -->
+<div class="sc" id="s9"><div class="srow">
+<div class="meta"><div class="mn">Screen 9 · Jukebox — Simplified</div><div class="mt">Light · Simple · Easy for 65+</div><div class="md">Light warm background. Large text. 4 big era buttons. One big play button. Nothing confusing. Rhythm Sync simple.</div><div class="nb">Redesigned — simpler</div><div class="qi"><b>Feedback:</b> "Too dark, user won't recognise it. Too much information for older people."</div><div style="margin-top:6px;background:#120A04;border-radius:8px;padding:8px 10px;border:1px solid #1E1008">
+    <div style="font-size:7.5px;font-weight:800;color:var(--r);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Problem identified</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5;margin-bottom:6px">Previous jukebox design was "too dark, user won't be able to recognise it — too much information for older people." Genre buttons were too small to read at arm's length.</div>
+    <div style="font-size:7.5px;font-weight:800;color:var(--g);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Design solution</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5;margin-bottom:6px">Light warm cream background. Turntable visual for familiarity. Large era buttons with icons — readable at arm's length. Single big play button. Rhythm Sync shown simply.</div>
+    <div style="font-size:7.5px;font-weight:800;color:var(--n);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Why this screen exists</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5">For adults 65+, simplicity and legibility are non-negotiable. The turntable visual connects to a familiar cultural reference for this age group.</div>
+  </div>
+</div>
+<div class="pw"><div class="plb">📱 Mobile App</div>
+<div class="ph">
+  <div class="pt"><div class="isl"></div><div class="pb2"><span>8:12</span><span>91%</span></div></div>
+  <div class="pc" style="padding:0;gap:0">
+    <div style="background:#FFF8EC;flex:1;display:flex;flex-direction:column">
+      <!-- Header -->
+      <div class="jk-hd" style="align-items:center;justify-content:center;flex-direction:column;padding:16px 14px 10px">
+        <svg width="110" height="110" viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="55" cy="55" r="52" fill="#1A1A1A" stroke="#111" stroke-width="1.5"/>
+          <circle cx="55" cy="55" r="44" fill="none" stroke="#252525" stroke-width=".8"/>
+          <circle cx="55" cy="55" r="36" fill="none" stroke="#1E1E1E" stroke-width=".8"/>
+          <circle cx="55" cy="55" r="28" fill="none" stroke="#252525" stroke-width=".8"/>
+          <circle cx="55" cy="55" r="20" fill="#C4632A" stroke="#A03010" stroke-width="1"/>
+          <path d="M55,63 C55,63 46,57 46,51 C46,47.5 48.5,45 51.5,45 C53.2,45 54.3,46.5 55,48 C55.7,46.5 56.8,45 58.5,45 C61.5,45 64,47.5 64,51 C64,57 55,63 55,63 Z" fill="white"/>
+          <circle cx="55" cy="55" r="2.5" fill="#0A0A0A"/>
+          <circle cx="88" cy="18" r="6" fill="#555" stroke="#333" stroke-width="1.5"/>
+          <line x1="88" y1="18" x2="66" y2="44" stroke="#777" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="66" y1="44" x2="60" y2="52" stroke="#999" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="60" cy="52" r="2.5" fill="#C4632A"/>
+        </svg>
+        <div style="text-align:center;width:100%">
+          <div class="jk-track">Fly Me to the Moon</div>
+          <div class="jk-artist">Frank Sinatra · 1964</div>
+          <div class="jk-badge">🟢 From your Spotify</div>
+          <div class="jk-bar"><div class="jk-fill"></div></div>
+          <div class="jk-times"><span>1:24</span><span>2:28</span></div>
+        </div>
+      </div>
+      <!-- Controls -->
+      <div class="jk-ctrl">
+        <button class="jk-c">⏮</button>
+        <button class="jk-play">▶</button>
+        <button class="jk-c">⏭</button>
+      </div>
+      <!-- Era buttons — 4 large clear options -->
+      <div class="jk-eras">
+        <button class="jk-era on" onclick="this.closest('.jk-eras').querySelectorAll('.jk-era').forEach(e=>e.classList.remove('on'));this.classList.add('on')"><span class="jk-ei">🎷</span><div><div class="jk-en">Big Band</div><div class="jk-ed">Your favourite era</div></div></button>
+        <button class="jk-era" onclick="this.closest('.jk-eras').querySelectorAll('.jk-era').forEach(e=>e.classList.remove('on'));this.classList.add('on')"><span class="jk-ei">🎤</span><div><div class="jk-en">Crooners</div><div class="jk-ed">Sinatra, Como</div></div></button>
+        <button class="jk-era" onclick="this.closest('.jk-eras').querySelectorAll('.jk-era').forEach(e=>e.classList.remove('on'));this.classList.add('on')"><span class="jk-ei">🎸</span><div><div class="jk-en">60s & 70s</div><div class="jk-ed">Beatles era</div></div></button>
+        <button class="jk-era" onclick="this.closest('.jk-eras').querySelectorAll('.jk-era').forEach(e=>e.classList.remove('on'));this.classList.add('on')"><span class="jk-ei">🌿</span><div><div class="jk-en">Nature</div><div class="jk-ed">Calm & peaceful</div></div></button>
+      </div>
+      <!-- Rhythm Sync simple -->
+      <div style="background:var(--rl);border-radius:11px;padding:10px 12px;border:1.5px solid #E8C4A8;display:flex;align-items:center;justify-content:space-between;margin:0 13px 13px">
+        <div><div style="font-size:12px;font-weight:800;color:var(--r)">🎯 Rhythm Sync active</div><div style="font-size:9.5px;color:var(--mu);margin-top:1px">Music BPM syncing to your steps</div></div>
+        <div style="text-align:right"><div style="font-size:22px;font-weight:900;color:var(--r);line-height:1">96</div><div style="font-size:9px;color:var(--mu)">BPM</div></div>
+      </div>
+    </div>
+  </div>
+  <div style="padding:0 12px 8px"><button class="btn bp" onclick="go(10)">Walk with this music →</button></div>
+  <div style="padding:0 12px 4px"><button class="back" onclick="go(8)">Go back</button></div>
+  <div class="pnav"><div class="ni" onclick="go(5)"><div class="nii">🏠</div><span>Home</span></div><div class="ni on" onclick="go(9)"><div class="nii">🎵</div><span>Music</span></div><div class="ni" onclick="go(21)"><div class="nii">👥</div><span>Social</span></div><div class="ni" onclick="go(24)"><div class="nii">📅</div><span>Plan</span></div></div>
+<div class="phi"></div>
+</div></div></div></div>
+
+<!-- S10 WALK MODE -->
+<div class="sc" id="s10"><div class="srow">
+<div class="meta"><div class="mn">Screen 10 · Walk Mode</div><div class="mt">Solo · Sound Match · Group Walk</div><div class="md">Group Walk now goes to a proper join screen — not the same as solo walk.</div><div class="nb">Fixed — Group Walk → join screen</div><div class="qi"><b>Feedback:</b> "Group walk takes me to coastal active walk — no difference from solo."</div><div style="margin-top:6px;background:#120A04;border-radius:8px;padding:8px 10px;border:1px solid #1E1008">
+    <div style="font-size:7.5px;font-weight:800;color:var(--r);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Problem identified</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5;margin-bottom:6px">Both research participants preferred low-pressure or solo settings. Group walking can feel socially obligating. But isolation was also a barrier — people felt safer knowing others were nearby.</div>
+    <div style="font-size:7.5px;font-weight:800;color:var(--g);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Design solution</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5;margin-bottom:6px">Solo is default and most prominent. Sound Match Buddy connects musically — no conversation needed. Group Walk is opt-in with full details shown before committing.</div>
+    <div style="font-size:7.5px;font-weight:800;color:var(--n);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Why this screen exists</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5">The design resolves the tension between wanting company and not wanting obligation. Music-based matching is a non-threatening way to feel connected.</div>
+  </div>
+</div>
+<div class="pw"><div class="plb">📱 Mobile App</div>
+<div class="ph"><div class="pt"><div class="isl"></div><div class="pb2"><span>8:13</span><span>91%</span></div></div>
+<div class="pc">
+  <div class="ttl">How would you like to walk?</div><div class="sub" style="margin-top:-3px">Your choice every time · No pressure</div>
+  <div style="height:5px"></div>
+  <button class="wmode" onclick="go(12)"><div class="wico">🚶</div><div><div class="wnm">Solo Walk</div><div class="wsub">Your pace. Your music. Full privacy.</div></div></button>
+  <button class="wmode" onclick="go(21)"><div class="wico" style="background:var(--gl)">🎷</div><div><div class="wnm">Sound Match Buddy</div><div class="wsub">Walk near someone with the same music taste. No conversation needed.</div><div style="font-size:9.5px;color:var(--g);font-weight:700;margin-top:4px">2 Big Band walkers nearby →</div></div></button>
+  <button class="wmode" onclick="go(11)"><div class="wico" style="background:var(--gl)">👥</div><div><div class="wnm">Group Walk</div><div class="wsub">See who's going, their music, pace and route — before you commit.</div><div style="font-size:9.5px;color:var(--g);font-weight:700;margin-top:4px">Tuesday Morning Walkers · 8:30am →</div></div></button>
+  <div class="card" style="text-align:center;padding:9px;background:var(--rl);border-color:#E8C4A8"><div class="sub" style="font-size:10px">Social features are always opt-in. You are never obligated to interact. ♥</div></div>
+  <button class="back" onclick="go(9)">Go back</button>
+</div><div class="pnav"><div class="ni" onclick="go(5)"><div class="nii">🏠</div><span>Home</span></div><div class="ni" onclick="go(9)"><div class="nii">🎵</div><span>Music</span></div><div class="ni on" onclick="go(21)"><div class="nii">👥</div><span>Social</span></div><div class="ni" onclick="go(24)"><div class="nii">📅</div><span>Plan</span></div></div>
+<div class="phi"></div></div></div></div></div>
+
+<!-- S11 GROUP WALK JOIN — NEW -->
+<div class="sc" id="s11"><div class="srow">
+<div class="meta"><div class="mn">Screen 11 · Group Walk Join — NEW</div><div class="mt">Strava-inspired join card</div><div class="md">Shows exactly who is going, time, route, pace, their music era. JOIN GROUP or MORE INFO. This was completely missing before.</div><div class="nb">New screen</div><div style="margin-top:6px;background:#120A04;border-radius:8px;padding:8px 10px;border:1px solid #1E1008">
+    <div style="font-size:7.5px;font-weight:800;color:var(--r);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Problem identified</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5;margin-bottom:6px">Group Walk previously just went to the same solo walking screen with no difference. Users had no way to know who they were joining, what pace, or what music before committing.</div>
+    <div style="font-size:7.5px;font-weight:800;color:var(--g);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Design solution</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5;margin-bottom:6px">Strava-inspired join card showing group leader, time, route, distance, pace type, music era, and all member avatars. JOIN WALK and More Info buttons.</div>
+    <div style="font-size:7.5px;font-weight:800;color:var(--n);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Why this screen exists</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5">Users will only join a group if they can see exactly what they're joining. Transparency removes the anxiety of committing to an unknown social situation.</div>
+  </div>
+</div>
+<div class="pw"><div class="plb">📱 Mobile App</div>
+<div class="ph"><div class="pt"><div class="isl"></div><div class="pb2"><span>8:14</span><span>91%</span></div></div>
+<div class="pc">
+  <div class="ttl">Join a group walk</div>
+  <div class="gwmap">
+    <svg viewBox="0 0 290 130" xmlns="http://www.w3.org/2000/svg">
+      <rect width="290" height="130" fill="#B8CCC4"/>
+      <rect y="78" width="290" height="52" fill="#8AB8C8" opacity=".7"/>
+      <rect x="0" y="86" width="290" height="5" fill="#C0A870" opacity=".5"/>
+      <path stroke="#C4632A" stroke-width="3.5" stroke-linecap="round" fill="none" d="M15,90 Q70,86 140,84 Q200,82 270,78"/>
+      <circle cx="15" cy="90" r="6" fill="#1A1208"/>
+      <circle cx="270" cy="78" r="6" fill="#C4632A" opacity=".8"/>
+      <circle cx="80" cy="87" r="8" fill="#C4632A" opacity=".8"/>
+      <circle cx="140" cy="84" r="8" fill="#3B6B4A" opacity=".8"/>
+      <circle cx="200" cy="81" r="7" fill="#C4632A" opacity=".7"/>
+      <text x="90" y="115" font-size="8" fill="rgba(40,80,100,.6)" font-style="italic">Sydney Harbour</text>
+      <text x="30" y="63" font-size="7.5" fill="#3B6B4A" font-weight="700">Coastal Path · 1.5km</text>
+    </svg>
+  </div>
+  <div class="card" style="margin-top:10px">
+    <div style="font-family:var(--S);font-size:16px;font-weight:700;color:var(--tx);text-align:center;margin-bottom:7px">Tuesday Morning Walkers</div>
+    <div class="r2" style="margin-bottom:9px">
+      <div style="background:var(--c2);border-radius:8px;padding:7px 9px"><div style="font-size:9px;font-weight:700;color:var(--mu);text-transform:uppercase">Today</div><div style="font-size:12px;font-weight:800;color:var(--tx);margin-top:2px">8:30 AM</div></div>
+      <div style="background:var(--c2);border-radius:8px;padding:7px 9px"><div style="font-size:9px;font-weight:700;color:var(--mu);text-transform:uppercase">Pace</div><div style="font-size:12px;font-weight:800;color:var(--tx);margin-top:2px">Easy / gentle</div></div>
+      <div style="background:var(--c2);border-radius:8px;padding:7px 9px"><div style="font-size:9px;font-weight:700;color:var(--mu);text-transform:uppercase">Distance</div><div style="font-size:12px;font-weight:800;color:var(--tx);margin-top:2px">1.5km</div></div>
+      <div style="background:var(--c2);border-radius:8px;padding:7px 9px"><div style="font-size:9px;font-weight:700;color:var(--mu);text-transform:uppercase">Music</div><div style="font-size:12px;font-weight:800;color:var(--tx);margin-top:2px">🎷 Big Band</div></div>
+    </div>
+    <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:9px">
+      <span class="pill pg">Sound Match group</span><span class="pill pn">6 members</span><span class="pill pg">Cardiac-safe route</span>
+    </div>
+    <!-- Members -->
+    <div style="display:flex;align-items:center;gap:4px;margin-bottom:10px">
+      <div style="width:32px;height:32px;border-radius:50%;background:var(--r);border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff">M</div>
+      <div style="width:32px;height:32px;border-radius:50%;background:var(--g);border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;margin-left:-6px">J</div>
+      <div style="width:32px;height:32px;border-radius:50%;background:var(--n);border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;margin-left:-6px">R</div>
+      <div style="width:32px;height:32px;border-radius:50%;background:var(--au);border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;margin-left:-6px">S</div>
+      <div style="width:32px;height:32px;border-radius:50%;background:#6A4A8A;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;margin-left:-6px">P</div>
+      <div style="font-size:10px;color:var(--mu);font-weight:700;margin-left:6px">+1 more</div>
+    </div>
+    <button style="width:100%;padding:13px;border-radius:12px;background:var(--g);color:#fff;border:none;font-family:var(--F);font-size:14px;font-weight:800;cursor:pointer;margin-bottom:6px" onclick="go(12)">Join Walk →</button>
+    <button style="width:100%;padding:11px;border-radius:12px;background:var(--c2);color:var(--mu);border:1.5px solid var(--bd);font-family:var(--F);font-size:13px;font-weight:700;cursor:pointer">More Info</button>
+  </div>
+  <button class="back" onclick="go(10)">Go back</button>
+</div><div class="pnav"><div class="ni" onclick="go(5)"><div class="nii">🏠</div><span>Home</span></div><div class="ni" onclick="go(9)"><div class="nii">🎵</div><span>Music</span></div><div class="ni on" onclick="go(21)"><div class="nii">👥</div><span>Social</span></div><div class="ni" onclick="go(24)"><div class="nii">📅</div><span>Plan</span></div></div>
+<div class="phi"></div></div></div></div></div>
+
+<!-- S12 WALKING GREEN — HEART + ARC + ECG -->
+<div class="sc" id="s12"><div class="srow">
+<div class="meta"><div class="mn">Screen 12 · Walking — 🟢 SAFE</div><div class="mt">Heart + BPM inside + Arc ring + ECG wave</div><div class="md">Redesigned from Image 1. Heart shape with BPM inside. Arc ring fills as HR approaches limit. ECG wave scrolls at bottom. SAFE in large plain text.</div><div class="nb">Completely redesigned — Image 1</div><div style="margin-top:6px;background:#120A04;border-radius:8px;padding:8px 10px;border:1px solid #1E1008">
+    <div style="font-size:7.5px;font-weight:800;color:var(--r);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Problem identified</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5;margin-bottom:6px">Robert said "Make the BPM massive. Just tell me SAFE or SLOW DOWN. SOS must be long-press only — I'm worried about my fingers slipping." Small HR indicators were missed during exertion.</div>
+    <div style="font-size:7.5px;font-weight:800;color:var(--g);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Design solution</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5;margin-bottom:6px">Heart shape with BPM number dominantly inside. Large SAFE text above. Rhythm Sync BPM shown. SOS requires 3-second hold — tap shows warning only. ECG wave for visual feedback.</div>
+    <div style="font-size:7.5px;font-weight:800;color:var(--n);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Why this screen exists</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5">During exercise, cognitive load is high. The single most important information — am I safe? — must be impossible to miss. The heart shape is universally understood.</div>
+  </div>
+</div>
+<div class="pw"><div class="plb">📱 Mobile App</div>
+<div class="ph" style="background:#F8F4FC">
+  <div class="pt" style="background:#F8F4FC"><div class="isl" style="background:#0E0808"></div><div class="pb2"><span>8:28</span><span>89%</span></div></div>
+  <div class="pc" style="background:#F8F4FC;gap:5px;padding:8px 12px;">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div style="font-size:12px;font-weight:700;color:var(--tx)">Coastal · Active Walk</div>
+      <div style="background:var(--re);border-radius:8px;padding:4px 9px;cursor:pointer" onclick="alert('Hold SOS button 3 seconds to activate')"><div style="font-size:10px;font-weight:900;color:#fff">SOS</div><div style="font-size:7.5px;color:rgba(255,255,255,.6)">hold 3 sec</div></div>
+    </div>
+    <!-- Heart + Arc SVG -->
+    <div style="display:flex;flex-direction:column;align-items:center;gap:6px;margin:6px 0">
+      <div style="font-size:16px;font-weight:900;color:#3B6B4A;letter-spacing:2px">✓  SAFE</div>
+      <svg width="170" height="148" viewBox="0 0 170 148" xmlns="http://www.w3.org/2000/svg">
+        <path d="M85,138 C85,138 12,96 12,52 C12,29 28,14 46,14 C61,14 74,26 85,40 C96,26 109,14 124,14 C142,14 158,29 158,52 C158,96 85,138 85,138 Z" fill="#3B6B4A"/>
+        <text x="85" y="74" text-anchor="middle" font-size="42" font-weight="900" fill="white" font-family="Nunito,sans-serif">72</text>
+        <text x="85" y="95" text-anchor="middle" font-size="14" font-weight="700" fill="rgba(255,255,255,.8)" font-family="Nunito,sans-serif">BPM</text>
+      </svg>
+      <div style="font-size:10.5px;color:#3B6B4A;font-weight:600">Safe zone: 55 – 80 bpm</div>
+    </div>
+    <!-- Stats -->
+    <div class="r3">
+      <div class="stb"><div class="stv">1.1</div><div class="stl">KM</div></div>
+      <div class="stb"><div class="stv">12</div><div class="stl">MIN</div></div>
+      <div class="stb"><div class="stv" style="font-size:11px;color:var(--g)">0.4km<br>left</div><div class="stl">GOAL</div></div>
+    </div>
+    <!-- Rhythm Sync -->
+    <div class="rsbox"><div style="font-size:11px;font-weight:700;color:var(--jg)">🎯 96 BPM · In Sync ✓</div><div style="display:flex;gap:2px;align-items:flex-end;height:16px"><div class="rsb"></div><div class="rsb"></div><div class="rsb"></div><div class="rsb"></div><div class="rsb"></div></div></div>
+    <!-- Mini jukebox -->
+    <div class="mjb"><div class="mrec" style="display:flex;align-items:center;justify-content:center"><div style="width:8px;height:8px;border-radius:50%;background:var(--jg)"></div></div><div style="flex:1;min-width:0"><div class="mtr">Fly Me to the Moon</div><div class="mar2">🌊 Ocean sounds · Coastal</div></div></div>
+    <!-- ECG wave -->
+    <div class="ecg-wrap" style="background:rgba(59,107,74,.06);border-radius:8px">
+      <div class="ecg-inner">
+        <svg width="560" height="48" viewBox="0 0 560 48" xmlns="http://www.w3.org/2000/svg">
+          <path stroke="#3B6B4A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M0,24 L10,24 L13,20 L16,24 L19,18 L21,4 L23,44 L25,14 L27,24 L36,24 L46,24 L49,20 L52,24 L55,18 L57,4 L59,44 L61,14 L63,24 L72,24 L82,24 L85,20 L88,24 L91,18 L93,4 L95,44 L97,14 L99,24 L108,24 L118,24 L121,20 L124,24 L127,18 L129,4 L131,44 L133,14 L135,24 L144,24 L154,24 L157,20 L160,24 L163,18 L165,4 L167,44 L169,14 L171,24 L180,24 L190,24 L193,20 L196,24 L199,18 L201,4 L203,44 L205,14 L207,24 L216,24 L226,24 L229,20 L232,24 L235,18 L237,4 L239,44 L241,14 L243,24 L252,24 L262,24 L265,20 L268,24 L271,18 L273,4 L275,44 L277,14 L279,24 L288,24 M0,24 L10,24 L13,20 L16,24 L19,18 L21,4 L23,44 L25,14 L27,24 L36,24 L46,24 L49,20 L52,24 L55,18 L57,4 L59,44 L61,14 L63,24 L72,24 L82,24 L85,20 L88,24 L91,18 L93,4 L95,44 L97,14 L99,24 L108,24 L118,24 L121,20 L124,24 L127,18 L129,4 L131,44 L133,14 L135,24 L144,24 L154,24 L157,20 L160,24 L163,18 L165,4 L167,44 L169,14 L171,24 L180,24 L190,24 L193,20 L196,24 L199,18 L201,4 L203,44 L205,14 L207,24 L216,24 L226,24 L229,20 L232,24 L235,18 L237,4 L239,44 L241,14 L243,24 L252,24 L262,24 L265,20 L268,24 L271,18 L273,4 L275,44 L277,14 L279,24 L288,24"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="phi" style="opacity:.2;background:var(--g)"></div>
+</div></div></div></div>
+
+<!-- S13 WALKING AMBER — NEW -->
+<div class="sc" id="s13"><div class="srow">
+<div class="meta"><div class="mn">Screen 13 · Walking — 🟡 AMBER</div><div class="mt">Stage 2 · Early warning — was missing</div><div class="md">HR approaching limit. Heart turns amber. Arc fills more. ECG faster. Music slows. Watch gives one buzz. Prevents red alert from firing.</div><div class="nb">Was completely missing</div><div style="margin-top:6px;background:#120A04;border-radius:8px;padding:8px 10px;border:1px solid #1E1008">
+    <div style="font-size:7.5px;font-weight:800;color:var(--r);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Problem identified</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5;margin-bottom:6px">The original prototype had only Green and Red states — no early warning. Missing an amber stage meant users went from SAFE directly to crisis with no preparation time.</div>
+    <div style="font-size:7.5px;font-weight:800;color:var(--g);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Design solution</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5;margin-bottom:6px">Amber warning fires when HR is within 5 bpm of the limit. Watch gives one short buzz. Music tempo drops via Rhythm Sync. Text: "4 bpm from your limit — ease off slightly."</div>
+    <div style="font-size:7.5px;font-weight:800;color:var(--n);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Why this screen exists</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5">The amber state is the most valuable safety feature — it prevents the red alert from ever firing. Early warning means gradual response, not panic.</div>
+  </div>
+</div>
+<div class="pw"><div class="plb">📱 Mobile App</div>
+<div class="ph" style="background:#FFFCF2">
+  <div class="pt" style="background:#FFFCF2"><div class="isl" style="background:#8A5010"></div><div class="pb2" style="color:var(--am)"><span>8:31</span><span>89%</span></div></div>
+  <div class="pc" style="background:#FFFCF2;gap:5px;padding:8px 12px;">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div style="font-size:12px;font-weight:700;color:var(--am)">Coastal · HR Rising</div>
+      <div style="background:var(--re);border-radius:8px;padding:4px 9px;cursor:pointer"><div style="font-size:10px;font-weight:900;color:#fff">SOS</div><div style="font-size:7.5px;color:rgba(255,255,255,.6)">hold 3 sec</div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:6px;margin:6px 0">
+      <div style="font-size:16px;font-weight:900;color:#D4820A;letter-spacing:2px">⚠  HR RISING</div>
+      <svg width="170" height="148" viewBox="0 0 170 148" xmlns="http://www.w3.org/2000/svg">
+        <path d="M85,138 C85,138 12,96 12,52 C12,29 28,14 46,14 C61,14 74,26 85,40 C96,26 109,14 124,14 C142,14 158,29 158,52 C158,96 85,138 85,138 Z" fill="#D4820A"/>
+        <text x="85" y="74" text-anchor="middle" font-size="42" font-weight="900" fill="white" font-family="Nunito,sans-serif">76</text>
+        <text x="85" y="95" text-anchor="middle" font-size="14" font-weight="700" fill="rgba(255,255,255,.8)" font-family="Nunito,sans-serif">BPM</text>
+      </svg>
+      <div style="font-size:10.5px;color:#D4820A;font-weight:600">Safe zone: 55 – 80 bpm</div>
+    </div>
+    <div style="background:var(--aml);border:1.5px solid var(--amb);border-radius:11px;padding:10px 12px;text-align:center">
+      <div style="font-size:13px;font-weight:800;color:var(--am)">4 bpm from your limit</div>
+      <div style="font-size:10.5px;color:var(--mu);margin-top:2px">Ease off slightly · One gentle watch buzz sent ⚡</div>
+    </div>
+    <div class="rsbox" style="border-color:var(--am)"><div style="font-size:11px;font-weight:700;color:var(--am)">🎯 88 BPM · Slowing pace…</div><div style="display:flex;gap:2px;align-items:flex-end;height:16px"><div class="rsb" style="background:var(--am);animation-duration:.6s"></div><div class="rsb" style="background:var(--am);animation-duration:.6s"></div><div class="rsb" style="background:var(--am);animation-duration:.6s"></div><div class="rsb" style="background:var(--am);animation-duration:.6s"></div><div class="rsb" style="background:var(--am);animation-duration:.6s"></div></div></div>
+    <div class="r3">
+      <div class="stb"><div class="stv">1.3</div><div class="stl">KM</div></div>
+      <div class="stb"><div class="stv">14</div><div class="stl">MIN</div></div>
+      <div class="stb"><div class="stv" style="font-size:10px;color:var(--am)">Easing<br>pace</div><div class="stl">RHYTHM</div></div>
+    </div>
+    <!-- ECG faster -->
+    <div class="ecg-wrap" style="background:rgba(212,130,10,.06);border-radius:8px">
+      <div class="ecg-inner" >
+        <svg width="560" height="48" viewBox="0 0 560 48" xmlns="http://www.w3.org/2000/svg">
+          <path stroke="#D4820A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M0,24 L7,24 L10,19 L13,24 L16,16 L17.5,3 L19,45 L20.5,12 L22,24 L29,24 L36,24 L39,19 L42,24 L45,16 L46.5,3 L48,45 L49.5,12 L51,24 L58,24 L65,24 L68,19 L71,24 L74,16 L75.5,3 L77,45 L78.5,12 L80,24 L87,24 L94,24 L97,19 L100,24 L103,16 L104.5,3 L106,45 L107.5,12 L109,24 L116,24 L123,24 L126,19 L129,24 L132,16 L133.5,3 L135,45 L136.5,12 L138,24 L145,24 L152,24 L155,19 L158,24 L161,16 L162.5,3 L164,45 L165.5,12 L167,24 L174,24 L181,24 L184,19 L187,24 L190,16 L191.5,3 L193,45 L194.5,12 L196,24 L203,24 L210,24 L213,19 L216,24 L219,16 L220.5,3 L222,45 L223.5,12 L225,24 L232,24 L239,24 L242,19 L245,24 L248,16 L249.5,3 L251,45 L252.5,12 L254,24 L261,24 L268,24 L271,19 L274,24 L277,16 L278.5,3 L280,45 L281.5,12 L283,24 L290,24 M0,24 L7,24 L10,19 L13,24 L16,16 L17.5,3 L19,45 L20.5,12 L22,24 L29,24 L36,24 L39,19 L42,24 L45,16 L46.5,3 L48,45 L49.5,12 L51,24 L58,24 L65,24 L68,19 L71,24 L74,16 L75.5,3 L77,45 L78.5,12 L80,24 L87,24 L94,24 L97,19 L100,24 L103,16 L104.5,3 L106,45 L107.5,12 L109,24 L116,24 L123,24 L126,19 L129,24 L132,16 L133.5,3 L135,45 L136.5,12 L138,24 L145,24 L152,24 L155,19 L158,24 L161,16 L162.5,3 L164,45 L165.5,12 L167,24 L174,24 L181,24 L184,19 L187,24 L190,16 L191.5,3 L193,45 L194.5,12 L196,24 L203,24 L210,24 L213,19 L216,24 L219,16 L220.5,3 L222,45 L223.5,12 L225,24 L232,24 L239,24 L242,19 L245,24 L248,16 L249.5,3 L251,45 L252.5,12 L254,24 L261,24 L268,24 L271,19 L274,24 L277,16 L278.5,3 L280,45 L281.5,12 L283,24 L290,24"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="phi" style="background:var(--am);opacity:.2"></div>
+</div></div></div></div>
+
+
+
+<!-- S14 WALKING RED -->
+<div class="sc" id="s14"><div class="srow">
+<div class="meta"><div class="mn">Screen 14 · Walking — 🔴 SLOW DOWN</div><div class="mt">Heart turns red · ECG rapid · One instruction</div><div class="md">Heart turns red. Arc overflows. ECG rapid. SLOW DOWN dominant. One instruction only. Speed dial immediately visible.</div><div style="margin-top:6px;background:#120A04;border-radius:8px;padding:8px 10px;border:1px solid #1E1008">
+    <div style="font-size:7.5px;font-weight:800;color:var(--r);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Problem identified</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5;margin-bottom:6px">Robert said "Say take a slow deep breath. One instruction. I can't count to 4 when my heart is racing." Complex guidance during a cardiac alert is counterproductive.</div>
+    <div style="font-size:7.5px;font-weight:800;color:var(--g);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Design solution</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5;margin-bottom:6px">SLOW DOWN dominant. One instruction only: "Take a slow deep breath." Speed dial immediately visible. Music pauses. Rhythm Sync stops. SOS accessible but requires hold.</div>
+    <div style="font-size:7.5px;font-weight:800;color:var(--n);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Why this screen exists</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5">Cognitive simplicity is critical during a cardiac event. One instruction is always better than three. Speed dial removes the need to navigate to contacts.</div>
+  </div>
+</div>
+<div class="pw"><div class="plb">📱 Mobile App</div>
+<div class="ph" style="background:#FFF0F0">
+  <div class="pt" style="background:#FFF0F0"><div class="isl" style="background:var(--re)"></div><div class="pb2" style="color:var(--re)"><span>8:33</span><span>89%</span></div></div>
+  <div class="pc" style="background:#FFF0F0;gap:5px;padding:8px 12px;">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div style="font-size:12px;font-weight:700;color:var(--re)">HR Above Safe Zone</div>
+      <div style="background:var(--re);border-radius:8px;padding:4px 9px;cursor:pointer" onclick="go(15)"><div style="font-size:10px;font-weight:900;color:#fff">SOS</div><div style="font-size:7.5px;color:rgba(255,255,255,.6)">hold 3 sec</div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:6px;margin:6px 0">
+      <div style="font-size:16px;font-weight:900;color:#C23434;letter-spacing:2px">⚠  SLOW DOWN</div>
+      <svg width="170" height="148" viewBox="0 0 170 148" xmlns="http://www.w3.org/2000/svg">
+        <path d="M85,138 C85,138 12,96 12,52 C12,29 28,14 46,14 C61,14 74,26 85,40 C96,26 109,14 124,14 C142,14 158,29 158,52 C158,96 85,138 85,138 Z" fill="#C23434"/>
+        <text x="85" y="74" text-anchor="middle" font-size="42" font-weight="900" fill="white" font-family="Nunito,sans-serif">94</text>
+        <text x="85" y="95" text-anchor="middle" font-size="14" font-weight="700" fill="rgba(255,255,255,.8)" font-family="Nunito,sans-serif">BPM</text>
+      </svg>
+      <div style="font-size:10.5px;color:#C23434;font-weight:600">Safe zone: 55 – 80 bpm</div>
+    </div>
+    <div style="background:#fff;border:2px solid var(--re);border-radius:11px;padding:8px 11px;text-align:center"><div style="font-size:13px;font-weight:800;color:var(--re)">Take a slow deep breath</div><div style="font-size:10px;color:var(--mu);margin-top:1px">Keep walking gently · HR drops in ~60 sec</div></div>
+    <div style="display:flex;gap:6px"><div style="flex:1;background:var(--rel);border-radius:9px;padding:8px 10px;display:flex;align-items:center;justify-content:space-between"><span style="font-size:11px;font-weight:800;color:var(--re)">📞 Margaret</span><button style="background:var(--re);border:none;border-radius:7px;padding:5px 10px;font-family:var(--F);font-size:11px;font-weight:800;color:#fff;cursor:pointer" onclick="go(15)">Call</button></div><button style="flex:1;background:var(--re);border:none;border-radius:9px;padding:8px;font-family:var(--F);font-size:10.5px;font-weight:900;color:#fff;cursor:pointer" onclick="go(15)">🆘 SOS</button></div>
+    <!-- ECG rapid -->
+    <div class="ecg-wrap" style="background:rgba(194,52,52,.06);border-radius:8px">
+      <div class="ecg-inner" >
+        <svg width="560" height="48" viewBox="0 0 560 48" xmlns="http://www.w3.org/2000/svg">
+          <path stroke="#C23434" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M0,24 L5,24 L7,19 L9,24 L11,15 L12.5,2 L14,46 L15.5,12 L17,24 L22,24 L27,24 L29,19 L31,24 L33,15 L34.5,2 L36,46 L37.5,12 L39,24 L44,24 L49,24 L51,19 L53,24 L55,15 L56.5,2 L58,46 L59.5,12 L61,24 L66,24 L71,24 L73,19 L75,24 L77,15 L78.5,2 L80,46 L81.5,12 L83,24 L88,24 L93,24 L95,19 L97,24 L99,15 L100.5,2 L102,46 L103.5,12 L105,24 L110,24 L115,24 L117,19 L119,24 L121,15 L122.5,2 L124,46 L125.5,12 L127,24 L132,24 L137,24 L139,19 L141,24 L143,15 L144.5,2 L146,46 L147.5,12 L149,24 L154,24 L159,24 L161,19 L163,24 L165,15 L166.5,2 L168,46 L169.5,12 L171,24 L176,24 L181,24 L183,19 L185,24 L187,15 L188.5,2 L190,46 L191.5,12 L193,24 L198,24 L203,24 L205,19 L207,24 L209,15 L210.5,2 L212,46 L213.5,12 L215,24 L220,24 L225,24 L227,19 L229,24 L231,15 L232.5,2 L234,46 L235.5,12 L237,24 L242,24 L247,24 L249,19 L251,24 L253,15 L254.5,2 L256,46 L257.5,12 L259,24 L264,24 L269,24 L271,19 L273,24 L275,15 L276.5,2 L278,46 L279.5,12 L281,24 L286,24 M0,24 L5,24 L7,19 L9,24 L11,15 L12.5,2 L14,46 L15.5,12 L17,24 L22,24 L27,24 L29,19 L31,24 L33,15 L34.5,2 L36,46 L37.5,12 L39,24 L44,24 L49,24 L51,19 L53,24 L55,15 L56.5,2 L58,46 L59.5,12 L61,24 L66,24 L71,24 L73,19 L75,24 L77,15 L78.5,2 L80,46 L81.5,12 L83,24 L88,24 L93,24 L95,19 L97,24 L99,15 L100.5,2 L102,46 L103.5,12 L105,24 L110,24 L115,24 L117,19 L119,24 L121,15 L122.5,2 L124,46 L125.5,12 L127,24 L132,24 L137,24 L139,19 L141,24 L143,15 L144.5,2 L146,46 L147.5,12 L149,24 L154,24 L159,24 L161,19 L163,24 L165,15 L166.5,2 L168,46 L169.5,12 L171,24 L176,24 L181,24 L183,19 L185,24 L187,15 L188.5,2 L190,46 L191.5,12 L193,24 L198,24 L203,24 L205,19 L207,24 L209,15 L210.5,2 L212,46 L213.5,12 L215,24 L220,24 L225,24 L227,19 L229,24 L231,15 L232.5,2 L234,46 L235.5,12 L237,24 L242,24 L247,24 L249,19 L251,24 L253,15 L254.5,2 L256,46 L257.5,12 L259,24 L264,24 L269,24 L271,19 L273,24 L275,15 L276.5,2 L278,46 L279.5,12 L281,24 L286,24"/>
+        </svg>
+      </div>
+    </div>
+    <button class="btn bp" style="background:var(--g);font-size:11.5px" onclick="go(16)">I've slowed — recovering →</button>
+  </div>
+  <div class="phi" style="background:var(--re);opacity:.2"></div>
+</div></div></div></div>
+
+<!-- S15 EMERGENCY SOS -->
+<div class="sc" id="s15"><div class="srow">
+<div class="meta"><div class="mn">Screen 15 · Emergency SOS</div><div class="mt">Auto-call · 000 escalation</div><div class="md">Only after 3-second hold. Location auto-shared. 000 if contacts unreachable. Cancel always visible.</div><div style="margin-top:6px;background:#120A04;border-radius:8px;padding:8px 10px;border:1px solid #1E1008">
+    <div style="font-size:7.5px;font-weight:800;color:var(--r);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Problem identified</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5;margin-bottom:6px">Standard emergency features (single-tap SOS) create accidental triggers. Users walking with cardiac conditions need emergency access but not accidental activation.</div>
+    <div style="font-size:7.5px;font-weight:800;color:var(--g);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Design solution</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5;margin-bottom:6px">Only reachable after 3-second hold. Location auto-shared. Emergency contacts with one-tap call. 000 auto-call countdown if contacts unreachable. Cancel always visible.</div>
+    <div style="font-size:7.5px;font-weight:800;color:var(--n);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Why this screen exists</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5">The 3-second hold prevents accidental SOS while still making it fast enough for a genuine emergency. Automatic location sharing is critical when someone can't speak.</div>
+  </div>
+</div>
+<div class="pw"><div class="plb">📱 Mobile App</div>
+<div class="ph" style="background:#500000">
+  <div class="pt" style="background:#400000"><div class="isl" style="background:#280000"></div><div class="pb2" style="color:rgba(255,255,255,.4)"><span>8:34</span><span>89%</span></div></div>
+  <div class="pc" style="background:#500000;gap:7px" ">
+    <div class="em">
+      <div style="font-family:var(--S);font-size:15px;font-weight:700;color:#fff;margin-bottom:2px">🆘 Emergency SOS Active</div>
+      <div style="font-size:10px;color:rgba(255,255,255,.45);margin-bottom:9px">Location shared · Dr. Williams notified</div>
+      <div class="emc"><div class="emav">M</div><div style="flex:1"><div class="emnm">Margaret (Daughter)</div><div class="emrl">Speed dial 1</div></div><button class="emcb">📞 Call</button></div>
+      <div class="emc"><div class="emav">J</div><div style="flex:1"><div class="emnm">John (Husband)</div><div class="emrl">Speed dial 2</div></div><button class="emcb">📞 Call</button></div>
+      <div class="emc"><div class="emav" style="background:#2A5A38">W</div><div style="flex:1"><div class="emnm">Dr. Sarah Williams</div><div class="emrl">Auto-notified ✓</div></div><div style="background:rgba(255,255,255,.1);border-radius:7px;padding:4px 9px;font-size:10px;font-weight:700;color:#fff">Notified ✓</div></div>
+      <div style="background:rgba(0,0,0,.22);border-radius:10px;padding:9px;text-align:center;border:1px solid rgba(255,255,255,.07);margin-top:5px">
+        <div style="font-size:10px;color:rgba(255,255,255,.4)">Auto-calling Margaret in</div>
+        <div style="font-size:28px;font-weight:900;color:#fff;line-height:1">42</div>
+        <div style="font-size:9px;color:rgba(255,255,255,.3);margin-top:2px">seconds · Then 000 if no response</div>
+      </div>
+    </div>
+    <button style="background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.15);border-radius:12px;padding:13px;width:100%;font-family:var(--F);font-size:13px;font-weight:700;color:#fff;cursor:pointer" onclick="go(14)">I'm okay — cancel SOS</button>
+  </div>
+  <div class="phi" style="background:rgba(255,255,255,.15)"></div>
+</div></div></div></div>
+
+<!-- S16 RECOVERY — NEW -->
+<div class="sc" id="s16"><div class="srow">
+<div class="meta"><div class="mn">Screen 16 · Walking — Recovery</div><div class="mt">Stage 4 · HR dropping · Heart transitions</div><div class="md">Heart transitions from red back to amber/green. Arc empties. ECG slows down. Rhythm Sync resumes. Goal paused not abandoned.</div><div class="nb">Was missing</div><div style="margin-top:6px;background:#120A04;border-radius:8px;padding:8px 10px;border:1px solid #1E1008">
+    <div style="font-size:7.5px;font-weight:800;color:var(--r);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Problem identified</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5;margin-bottom:6px">The original prototype had no recovery state — you either had a crisis or you were fine. There was no guidance for the critical transition period after HR drops.</div>
+    <div style="font-size:7.5px;font-weight:800;color:var(--g);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Design solution</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5;margin-bottom:6px">Heart transitions from red back to amber/recovery color. ECG slows visually. Reassurance: "Well done — keep this pace for one more minute." Rhythm Sync resumes gently.</div>
+    <div style="font-size:7.5px;font-weight:800;color:var(--n);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Why this screen exists</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5">The recovery phase is medically important for cardiac patients. Resuming normal activity too quickly after an elevated HR event can be dangerous.</div>
+  </div>
+</div>
+<div class="pw"><div class="plb">📱 Mobile App</div>
+<div class="ph" style="background:#FDFAF2">
+  <div class="pt" style="background:#FDFAF2"><div class="isl" style="background:#6A5010"></div><div class="pb2" style="color:var(--au)"><span>8:35</span><span>89%</span></div></div>
+  <div class="pc" style="background:#FDFAF2;gap:5px;padding:8px 12px;">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:6px;margin:6px 0">
+      <div style="font-size:16px;font-weight:900;color:#C9871A;letter-spacing:2px">↓  HR DROPPING</div>
+      <svg width="170" height="148" viewBox="0 0 170 148" xmlns="http://www.w3.org/2000/svg">
+        <path d="M85,138 C85,138 12,96 12,52 C12,29 28,14 46,14 C61,14 74,26 85,40 C96,26 109,14 124,14 C142,14 158,29 158,52 C158,96 85,138 85,138 Z" fill="#C9871A"/>
+        <text x="85" y="74" text-anchor="middle" font-size="42" font-weight="900" fill="white" font-family="Nunito,sans-serif">80</text>
+        <text x="85" y="95" text-anchor="middle" font-size="14" font-weight="700" fill="rgba(255,255,255,.8)" font-family="Nunito,sans-serif">BPM</text>
+      </svg>
+      <div style="font-size:10.5px;color:#C9871A;font-weight:600">Safe zone: 55 – 80 bpm</div>
+    </div>
+    <div style="background:var(--al);border:1.5px solid var(--amb);border-radius:11px;padding:10px 12px;text-align:center">
+      <div style="font-size:13px;font-weight:800;color:var(--au)">That's it — well done ♥</div>
+      <div style="font-size:10.5px;color:var(--mu);margin-top:2px">Keep this gentle pace one more minute. Two soft watch taps — you're recovering well.</div>
+    </div>
+    <div class="rsbox" style="border-color:var(--au)"><div style="font-size:11px;font-weight:700;color:var(--au)">🎯 78 BPM · Resuming gently · Goal paused</div></div>
+    <!-- ECG settling -->
+    <div class="ecg-wrap" style="background:rgba(201,135,26,.06);border-radius:8px">
+      <div class="ecg-inner" >
+        <svg width="560" height="48" viewBox="0 0 560 48" xmlns="http://www.w3.org/2000/svg">
+          <path stroke="#C9871A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M0,24 L9,24 L12,20 L15,24 L18,16 L19.5,3 L21,45 L22.5,13 L24,24 L33,24 L42,24 L45,20 L48,24 L51,16 L52.5,3 L54,45 L55.5,13 L57,24 L66,24 L75,24 L78,20 L81,24 L84,16 L85.5,3 L87,45 L88.5,13 L90,24 L99,24 L108,24 L111,20 L114,24 L117,16 L118.5,3 L120,45 L121.5,13 L123,24 L132,24 L141,24 L144,20 L147,24 L150,16 L151.5,3 L153,45 L154.5,13 L156,24 L165,24 L174,24 L177,20 L180,24 L183,16 L184.5,3 L186,45 L187.5,13 L189,24 L198,24 L207,24 L210,20 L213,24 L216,16 L217.5,3 L219,45 L220.5,13 L222,24 L231,24 L240,24 L243,20 L246,24 L249,16 L250.5,3 L252,45 L253.5,13 L255,24 L264,24 L273,24 L276,20 L279,24 L282,16 L283.5,3 L285,45 L286.5,13 L288,24 M0,24 L9,24 L12,20 L15,24 L18,16 L19.5,3 L21,45 L22.5,13 L24,24 L33,24 L42,24 L45,20 L48,24 L51,16 L52.5,3 L54,45 L55.5,13 L57,24 L66,24 L75,24 L78,20 L81,24 L84,16 L85.5,3 L87,45 L88.5,13 L90,24 L99,24 L108,24 L111,20 L114,24 L117,16 L118.5,3 L120,45 L121.5,13 L123,24 L132,24 L141,24 L144,20 L147,24 L150,16 L151.5,3 L153,45 L154.5,13 L156,24 L165,24 L174,24 L177,20 L180,24 L183,16 L184.5,3 L186,45 L187.5,13 L189,24 L198,24 L207,24 L210,20 L213,24 L216,16 L217.5,3 L219,45 L220.5,13 L222,24 L231,24 L240,24 L243,20 L246,24 L249,16 L250.5,3 L252,45 L253.5,13 L255,24 L264,24 L273,24 L276,20 L279,24 L282,16 L283.5,3 L285,45 L286.5,13 L288,24"/>
+        </svg>
+      </div>
+    </div>
+    <button class="btn bp" style="background:var(--g);font-size:12px" onclick="go(12)">Back in safe zone — carry on →</button>
+  </div>
+  <div class="phi" style="background:var(--au);opacity:.2"></div>
+</div></div></div></div>
+
+<!-- S17 WALK COMPLETE — STRAVA STYLE -->
+<div class="sc" id="s17"><div class="srow">
+<div class="meta"><div class="mn">Screen 17 · Walk Complete</div><div class="mt">Strava-style · Route on map · Stats grid</div><div class="md">Post-walk map showing drawn route. Stats in grid — Distance, Time, Avg HR, Safe Zone %, Rhythm Sync, Calories. Reward song. Mascot specific.</div><div class="nb">Strava-inspired</div><div style="margin-top:6px;background:#120A04;border-radius:8px;padding:8px 10px;border:1px solid #1E1008">
+    <div style="font-size:7.5px;font-weight:800;color:var(--r);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Problem identified</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5;margin-bottom:6px">After completing a walk, users had no record of what they achieved. The original app gave no post-walk satisfaction — crucial for motivation and habit formation.</div>
+    <div style="font-size:7.5px;font-weight:800;color:var(--g);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Design solution</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5;margin-bottom:6px">Strava-inspired post-walk map showing the drawn route. Stats grid: distance, time, avg HR, safe zone %, Rhythm Sync %, calories. Specific mascot message. Reward song.</div>
+    <div style="font-size:7.5px;font-weight:800;color:var(--n);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Why this screen exists</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5">Celebrating the completed walk with specific data and personal recognition is the primary driver of repeat behaviour. Generic "great job" messages don't work.</div>
+  </div>
+</div>
+<div class="pw"><div class="plb">📱 Mobile App</div>
+<div class="ph"><div class="pt"><div class="isl"></div><div class="pb2"><span>8:46</span><span>88%</span></div></div>
+<div class="pc" style="">
+  <div style="font-size:11px;color:var(--mu)">Robert · Today at 8:46 AM</div>
+  <div style="font-family:var(--S);font-size:17px;font-weight:700;color:var(--tx);margin-top:1px">Morning Active Walk ✓</div>
+  <!-- Strava map -->
+  <div style="height:105px;background:linear-gradient(160deg,#B8CCC4,#90B8B0);border-radius:12px;position:relative;overflow:hidden;flex-shrink:0">
+    <svg viewBox="0 0 286 120" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0;width:100%;height:100%">
+      <rect width="286" height="120" fill="#E4E0D8"/>
+      <rect x="0" y="24" width="286" height="4" fill="#fff" opacity=".8"/>
+      <rect x="0" y="52" width="286" height="3" fill="#fff" opacity=".75"/>
+      <rect x="0" y="78" width="200" height="2.5" fill="#fff" opacity=".7"/>
+      <rect x="30" y="0" width="3.5" height="82" fill="#fff" opacity=".8"/>
+      <rect x="75" y="0" width="3" height="82" fill="#fff" opacity=".75"/>
+      <rect x="4" y="4" width="21" height="16" rx="1" fill="#D4CEC6"/>
+      <rect x="35" y="4" width="33" height="16" rx="1" fill="#D4CEC6"/>
+      <rect x="79" y="4" width="50" height="45" rx="2" fill="#C4D8B8"/>
+      <rect x="4" y="55" width="21" height="20" rx="1" fill="#D4CEC6"/>
+      <rect x="35" y="55" width="33" height="20" rx="1" fill="#D4CEC6"/>
+      <rect x="0" y="83" width="286" height="5" fill="#D0BC88" opacity=".6"/>
+      <path fill="#9CBCD0" d="M0,87 Q72,83 145,81 Q218,79 286,76 L286,120 L0,120 Z"/>
+      <text x="85" y="108" font-size="7.5" fill="rgba(40,80,100,.55)" font-style="italic">Sydney Harbour</text>
+      <path stroke="#C4632A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M14,86 Q54,82 110,80 Q163,78 218,76 Q248,75 272,73"/>
+      <circle cx="14" cy="86" r="7" fill="#1A1208"/><text x="10" y="89.5" font-size="6" fill="#fff" font-weight="700">S</text>
+      <circle cx="272" cy="73" r="6" fill="#C4632A"/>
+    </svg>
+  </div>
+  <!-- Stats grid -->
+  <div class="sscard">
+    <div class="sscell"><div class="ssv">1.5</div><div class="ssl">Distance km</div></div>
+    <div class="sscell"><div class="ssv">22:14</div><div class="ssl">Time</div></div>
+    <div class="sscell"><div class="ssv">71</div><div class="ssl">Avg HR bpm</div></div>
+    <div class="sscell"><div class="ssv">89%</div><div class="ssl">Safe Zone</div></div>
+    <div class="sscell"><div class="ssv">96%</div><div class="ssl">Rhythm Sync</div></div>
+    <div class="sscell"><div class="ssv">94</div><div class="ssl">Calories</div></div>
+  </div>
+  <div class="msc"><div class="mico" style="font-size:15px">🎊</div><div class="mtxt">"Robert — you slowed down at exactly the right moment. Goal done. Genuinely proud. ♥"</div></div>
+  <div class="mjb" style="border:1.5px solid var(--jg)"><div class="mrec" style="display:flex;align-items:center;justify-content:center"><div style="width:8px;height:8px;border-radius:50%;background:var(--jg)"></div></div><div style="flex:1;min-width:0"><div class="mtr">Reward — Fly Me to the Moon ♪</div><div class="mar2">You earned this today</div></div></div>
+  <button class="btn bp" onclick="go(18)">How did it feel? →</button>
+</div><div class="pnav"><div class="ni on" onclick="go(5)"><div class="nii">🏠</div><span>Home</span></div><div class="ni" onclick="go(9)"><div class="nii">🎵</div><span>Music</span></div><div class="ni" onclick="go(21)"><div class="nii">👥</div><span>Social</span></div><div class="ni" onclick="go(24)"><div class="nii">📅</div><span>Plan</span></div></div>
+<div class="phi"></div></div></div></div></div>
+
+<!-- S18 POST WALK MOOD -->
+<div class="sc" id="s18"><div class="srow">
+<div class="meta"><div class="mn">Screen 18 · Post-Walk Mood</div><div class="mt">Slider · Before/after visible</div><div class="md">Slider not emoji. Before/after energy comparison shown clearly.</div><div style="margin-top:6px;background:#120A04;border-radius:8px;padding:8px 10px;border:1px solid #1E1008">
+    <div style="font-size:7.5px;font-weight:800;color:var(--r);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Problem identified</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5;margin-bottom:6px">The original prototype never captured post-walk emotional state. This meant the app couldn't demonstrate its own value to the user over time.</div>
+    <div style="font-size:7.5px;font-weight:800;color:var(--g);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Design solution</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5;margin-bottom:6px">Simple slider: Exhausted → Energised. No emoji (undignified for older men per Robert). App records the mood and can show patterns: "You feel better after every walk."</div>
+    <div style="font-size:7.5px;font-weight:800;color:var(--n);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Why this screen exists</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5">Capturing post-walk mood creates evidence of the app's benefit. When users can see that walking always improves their mood, it becomes self-motivating.</div>
+  </div>
+</div>
+<div class="pw"><div class="plb">📱 Mobile App</div>
+<div class="ph"><div class="pt"><div class="isl"></div><div class="pb2"><span>8:47</span><span>88%</span></div></div>
+<div class="pc" style="justify-content:center;align-items:center;text-align:center;gap:9px">
+  <div style="font-family:var(--S);font-size:18px;font-weight:700;line-height:1.2">How are you feeling<br>right now, Robert?</div>
+  <div class="card" style="width:100%;text-align:left">
+    <div class="sh">How are you feeling right now?</div>
+    <div style="padding:5px 2px">
+      <div style="display:flex;justify-content:space-between;font-size:9.5px;font-weight:700;color:var(--mu);margin-bottom:5px"><span>😴 Exhausted</span><span>🤩 Energised</span></div>
+      <input type="range" min="0" max="100" value="72" oninput="updPost(this.value)" style="width:100%;accent-color:var(--r)"/>
+      <div class="slv" id="postOut" style="font-size:18px;margin-top:8px">Feeling good ✓</div>
+    </div>
+  </div>
+  <div class="msc" style="width:100%"><div class="mico">♥</div><div class="mtxt">"Walking regularly improves your mood and energy. You felt better after every walk this week. ♥"</div></div>
+  <button class="btn bp" style="width:100%;margin-top:4px" onclick="go(19)">See your health tips →</button>
+</div><div class="pnav"><div class="ni on" onclick="go(5)"><div class="nii">🏠</div><span>Home</span></div><div class="ni" onclick="go(9)"><div class="nii">🎵</div><span>Music</span></div><div class="ni" onclick="go(21)"><div class="nii">👥</div><span>Social</span></div><div class="ni" onclick="go(24)"><div class="nii">📅</div><span>Plan</span></div></div>
+<div class="phi"></div></div></div></div></div>
+
+<!-- S19 HEALTH TIPS -->
+<div class="sc" id="s19"><div class="srow">
+<div class="meta"><div class="mn">Screen 19 · Health Tips</div><div class="mt">Personalised · Doctor-signed</div><div class="md">3 tips based on today's walk. Cool-down always included. Rhythm Sync recovery tip.</div><div style="margin-top:6px;background:#120A04;border-radius:8px;padding:8px 10px;border:1px solid #1E1008">
+    <div style="font-size:7.5px;font-weight:800;color:var(--r);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Problem identified</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5;margin-bottom:6px">Robert said "You finish and that's it — no guidance on what to do next. That gap was completely missing." No post-walk health guidance left users unsupported after exertion.</div>
+    <div style="font-size:7.5px;font-weight:800;color:var(--g);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Design solution</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5;margin-bottom:6px">Three tips personalised to what happened in today's walk. Cool-down tip always included for cardiac patients. Rhythm Sync performance noted. Recommended by HeartSync.</div>
+    <div style="font-size:7.5px;font-weight:800;color:var(--n);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Why this screen exists</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5">Post-exercise guidance is clinically important for cardiac patients. Personalised tips (based on actual walk events) feel relevant rather than generic.</div>
+  </div>
+</div>
+<div class="pw"><div class="plb">📱 Mobile App</div>
+<div class="ph"><div class="pt"><div class="isl"></div><div class="pb2"><span>8:49</span><span>88%</span></div></div>
+<div class="pc">
+  <div class="ttl">Your health tips</div><div class="sub" style="margin-top:-3px">Based on today's walk</div>
+  <div class="tip"><div class="tico">🧘</div><div class="tit">Cool down before sitting</div><div class="titx">Walk slowly for 2 more minutes. Stopping suddenly can cause dizziness for cardiac patients.</div><div class="tsig">💚 HeartSync</div></div>
+  <div class="tip"><div class="tico">🎯</div><div class="tit">About your Rhythm Sync session</div><div class="titx">96% in sync — excellent. When your HR rose, Rhythm Sync slowed automatically and you responded correctly. This is exactly how Active Walk works.</div><div class="tsig">💚 HeartSync</div></div>
+  <div class="tip"><div class="tico">💧</div><div class="tit">Drink water now</div><div class="titx">Have a glass of water in the next 15 minutes. Reduces dizziness and helps your heart recover.</div><div class="tsig">💚 HeartSync</div></div>
+  <div class="card" style="background:var(--gl);border-color:#B8D8C0;text-align:center;padding:9px"><div style="font-size:11px;font-weight:700;color:var(--g)">Tips sent to Dr. Williams ✓</div></div>
+  <button class="btn bp" onclick="go(20)">See your walk report →</button>
+</div><div class="pnav"><div class="ni on" onclick="go(5)"><div class="nii">🏠</div><span>Home</span></div><div class="ni" onclick="go(9)"><div class="nii">🎵</div><span>Music</span></div><div class="ni" onclick="go(21)"><div class="nii">👥</div><span>Social</span></div><div class="ni" onclick="go(24)"><div class="nii">📅</div><span>Plan</span></div></div>
+<div class="phi"></div></div></div></div></div>
+
+<!-- S20 DOCTOR REPORT -->
+<div class="sc" id="s20"><div class="srow">
+<div class="meta"><div class="mn">Screen 20 · Doctor Report</div><div class="mt">Personal note + Strava-style stats</div><div class="md">Auto-sent to doctor. Rhythm Sync data included. Personal note field. Medications noted.</div><div style="margin-top:6px;background:#120A04;border-radius:8px;padding:8px 10px;border:1px solid #1E1008">
+    <div style="font-size:7.5px;font-weight:800;color:var(--r);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Problem identified</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5;margin-bottom:6px">The doctor report was data-only. Robert said "I want to add a note like 'felt dizzy at the end' — the numbers can't capture that." Clinical data without personal context is incomplete.</div>
+    <div style="font-size:7.5px;font-weight:800;color:var(--g);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Design solution</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5;margin-bottom:6px">Full walk stats auto-sent to Dr. Williams. Personal note field for context data can't show. Medications noted. Rhythm Sync performance included. Print or show at appointment.</div>
+    <div style="font-size:7.5px;font-weight:800;color:var(--n);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Why this screen exists</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5">Bridging the gap between app data and clinical consultation is the feature that makes HeartSync genuinely medical rather than just a fitness tracker.</div>
+  </div>
+</div>
+<div class="pw"><div class="plb">📱 Mobile App</div>
+<div class="ph"><div class="pt"><div class="isl"></div><div class="pb2"><span>8:51</span><span>88%</span></div></div>
+<div class="pc">
+  <div class="ttl">Walk Report</div>
+  <div style="background:var(--n);border-radius:12px;padding:12px;color:#fff">
+    <div style="font-size:9px;font-weight:700;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px">For Dr. Sarah Williams · Auto-sent ✓</div>
+    <div style="font-family:var(--S);font-size:14px;font-weight:700;margin-bottom:9px">HeartSync Walk Summary</div>
+    <div style="border-bottom:1px solid rgba(255,255,255,.1);padding:3px 0;display:flex;justify-content:space-between"><span style="font-size:9.5px;color:rgba(255,255,255,.4)">Patient</span><span style="font-size:10.5px;font-weight:700">Robert · 72 · Cardiac · Beta-blockers</span></div>
+    <div style="border-bottom:1px solid rgba(255,255,255,.1);padding:3px 0;display:flex;justify-content:space-between"><span style="font-size:9.5px;color:rgba(255,255,255,.4)">Walk type</span><span style="font-size:10.5px;font-weight:700">Active Walk · 1.5km goal ✓</span></div>
+    <div style="border-bottom:1px solid rgba(255,255,255,.1);padding:3px 0;display:flex;justify-content:space-between"><span style="font-size:9.5px;color:rgba(255,255,255,.4)">Avg HR · Safe zone</span><span style="font-size:10.5px;font-weight:700;color:#5ECBA0">71 bpm · 89% ✓</span></div>
+    <div style="border-bottom:1px solid rgba(255,255,255,.1);padding:3px 0;display:flex;justify-content:space-between"><span style="font-size:9.5px;color:rgba(255,255,255,.4)">Rhythm Sync</span><span style="font-size:10.5px;font-weight:700;color:var(--jg)">96% in sync</span></div>
+    <div style="padding:3px 0;display:flex;justify-content:space-between"><span style="font-size:9.5px;color:rgba(255,255,255,.4)">Alert handled</span><span style="font-size:10.5px;font-weight:700;color:#FFB347">1 · Resolved ✓</span></div>
+  </div>
+  <div class="card">
+    <div class="sh">Personal note for your doctor</div>
+    <textarea class="nota" placeholder="Something you felt that data won't show...">Felt slightly dizzy near the end. Sat briefly — it passed.</textarea>
+    <div style="font-size:10px;color:var(--g);margin-top:4px;font-weight:600">✓ Added to Dr. Williams' report</div>
+  </div>
+  <button class="btn bp" onclick="go(5)">Done — back home</button>
+  <button class="btn bg" style="font-size:11px">Download PDF for appointment</button>
+</div><div class="pnav"><div class="ni on" onclick="go(5)"><div class="nii">🏠</div><span>Home</span></div><div class="ni" onclick="go(9)"><div class="nii">🎵</div><span>Music</span></div><div class="ni" onclick="go(21)"><div class="nii">👥</div><span>Social</span></div><div class="ni" onclick="go(24)"><div class="nii">📅</div><span>Plan</span></div></div>
+<div class="phi"></div></div></div></div></div>
+
+<!-- S21 SOUND MATCH — REDESIGNED -->
+<div class="sc" id="s21"><div class="srow">
+<div class="meta"><div class="mn">Screen 21 · Sound Match — Redesigned</div><div class="mt">How it works explained · Realistic map</div><div class="md">Explains clearly how music taste matching comes from Profile Step 3. Realistic map. Strava-inspired person cards.</div><div class="nb">Redesigned + explained</div><div class="qi"><b>Feedback:</b> "How is music taste already there? Better mapping needed."</div><div style="margin-top:6px;background:#120A04;border-radius:8px;padding:8px 10px;border:1px solid #1E1008">
+    <div style="font-size:7.5px;font-weight:800;color:var(--r);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Problem identified</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5;margin-bottom:6px">Isolation was a key barrier. Robert said "If I knew someone nearby was also walking to Sinatra I'd feel less alone without needing to talk to them." Standard social features felt too demanding.</div>
+    <div style="font-size:7.5px;font-weight:800;color:var(--g);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Design solution</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5;margin-bottom:6px">Orange dots on map = walkers with same music era. Anonymous until both connect. Cards show name, era, distance, and pace. Matching comes from profile era selection.</div>
+    <div style="font-size:7.5px;font-weight:800;color:var(--n);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Why this screen exists</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5">Music-based social matching is low-pressure — the connection exists without conversation. It addresses loneliness while respecting the preference for independence.</div>
+  </div>
+</div>
+<div class="pw"><div class="plb">📱 Mobile App</div>
+<div class="ph"><div class="pt"><div class="isl"></div><div class="pb2"><span>9:10</span><span>87%</span></div></div>
+<div class="pc">
+  <div class="ttl">Sound Match</div><div class="sub" style="margin-top:-3px">Walkers near you with the same music taste</div>
+  <!-- How it works -->
+  <!-- Realistic Sound Match map -->
+  <div class="rmap" style="height:115px">
+    <svg viewBox="0 0 286 115" xmlns="http://www.w3.org/2000/svg">
+      <rect width="286" height="115" fill="#ECE8E0"/>
+      <rect x="0" y="22" width="286" height="4" fill="#fff" opacity=".85"/><rect x="0" y="48" width="286" height="3" fill="#fff" opacity=".8"/>
+      <rect x="30" y="0" width="3.5" height="70" fill="#fff" opacity=".8"/><rect x="74" y="0" width="3" height="70" fill="#fff" opacity=".75"/><rect x="134" y="0" width="3" height="50" fill="#fff" opacity=".75"/>
+      <rect x="4" y="4" width="21" height="14" rx="1" fill="#D4CEC6"/><rect x="35" y="4" width="33" height="14" rx="1" fill="#D4CEC6"/>
+      <rect x="78" y="4" width="50" height="40" rx="2" fill="#C4D8B8"/>
+      <rect x="138" y="4" width="33" height="14" rx="1" fill="#D4CEC6"/><rect x="184" y="4" width="92" height="14" rx="1" fill="#D4CEC6"/>
+      <rect x="4" y="50" width="21" height="18" rx="1" fill="#D4CEC6"/><rect x="35" y="50" width="33" height="18" rx="1" fill="#D4CEC6"/>
+      <rect x="138" y="50" width="33" height="18" rx="1" fill="#D4CEC6"/><rect x="184" y="50" width="92" height="18" rx="1" fill="#D4CEC6"/>
+      <rect x="0" y="73" width="286" height="5" fill="#D0BC88" opacity=".6"/>
+      <path fill="#9CBCD0" d="M0,77 Q72,73 145,71 Q218,69 286,66 L286,115 L0,115 Z"/>
+      <text x="85" y="100" font-size="7.5" fill="rgba(40,80,100,.55)" font-style="italic">Sydney Harbour</text>
+      <path stroke="#C0A870" stroke-width="5" fill="none" opacity=".4" stroke-linecap="round" d="M7,76 Q55,72 110,70 Q170,68 222,66 Q252,65 278,63"/>
+      <path stroke="#C4632A" stroke-width="3.5" stroke-linecap="round" fill="none" d="M14,76 Q55,72 110,70 Q165,68 220,66 Q250,65 273,63"/>
+      <circle cx="14" cy="76" r="8" fill="#1A1208"/><text x="10" y="79.5" font-size="6.5" fill="#fff" font-weight="700">You</text>
+      <!-- Orange = Big Band (same era) -->
+      <circle cx="74" cy="72" r="10" fill="#C4632A" opacity=".9"/><text x="70" y="75.5" font-size="6.5" fill="#fff" font-weight="700">M</text>
+      <text x="61" y="62" font-size="7" fill="#C4632A" font-weight="700">🎷 Big Band</text>
+      <circle cx="148" cy="69" r="9" fill="#C4632A" opacity=".85"/><text x="144" y="72.5" font-size="6.5" fill="#fff" font-weight="700">S</text>
+      <text x="136" y="59" font-size="7" fill="#C4632A" font-weight="700">🎷 Swing</text>
+      <!-- Grey = different era -->
+      <circle cx="200" cy="66" r="7" fill="#6A6A8A" opacity=".7"/>
+      <text x="196" y="69.5" font-size="6" fill="#fff" font-weight="700">R</text>
+      <text x="190" y="57" font-size="6.5" fill="#6A6A8A" opacity=".8">🎻 Classical</text>
+    </svg>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:9.5px;color:var(--mu)">
+    <span style="color:var(--r);font-weight:700">● Orange = Big Band (your era)</span>
+    <span>● Grey = different era</span>
+  </div>
+  <div class="smcard">
+    <div class="smav" style="background:var(--r)">M</div>
+    <div style="flex:1"><div class="smnm">Margaret, 63</div><div class="smmu">🎷 Big Band & Swing · Sinatra Walks playlist</div><div class="smts"><span class="smtg">Same era</span><span class="smtg">Coastal</span><span class="smtg">Slow pace</span></div></div>
+    <div style="text-align:right"><div style="font-size:9px;color:var(--mu)">0.3km away</div><div style="font-size:9.5px;color:var(--g);font-weight:700;margin-top:2px">Now</div></div>
+  </div>
+  <div class="smcard">
+    <div class="smav" style="background:var(--g)">S</div>
+    <div style="flex:1"><div class="smnm">Sarah, 68</div><div class="smmu">🎷 Swing era · Apple Music</div><div class="smts"><span class="smtg">Same era</span><span class="smtg">Coastal</span></div></div>
+    <div style="text-align:right"><div style="font-size:9px;color:var(--mu)">0.5km</div><div style="font-size:9px;color:var(--mu);margin-top:2px">10 min</div></div>
+  </div>
+  <div class="card" style="background:var(--rl);border-color:#E8C4A8;padding:9px 11px;text-align:center"><div class="sub" style="font-size:10px">Anonymous until you both choose to connect. ♥</div></div>
+</div>
+<div class="pnav"><div class="ni" onclick="go(5)"><div class="nii">🏠</div><span>Home</span></div><div class="ni" onclick="go(9)"><div class="nii">🎵</div><span>Music</span></div><div class="ni on"><div class="nii">👥</div><span>Social</span></div><div class="ni" onclick="go(24)"><div class="nii">📅</div><span>Plan</span></div></div>
+<div class="phi"></div></div></div></div></div>
+
+<!-- S22 COMMUNITY — REDESIGNED -->
+<div class="sc" id="s22"><div class="srow">
+<div class="meta"><div class="mn">Screen 22 · Community — Redesigned</div><div class="mt">Music tab + WhatsApp explained</div><div class="md">Music tab shows what people near you walked to. WhatsApp group explains how it forms and what value it gives. Tuesday Morning Walkers explained properly.</div><div class="nb">Music tab + WhatsApp explained</div><div class="qi"><b>Feedback:</b> "WhatsApp group I don't see it function. How does Tuesday Morning Walkers help?"</div><div style="margin-top:6px;background:#120A04;border-radius:8px;padding:8px 10px;border:1px solid #1E1008">
+    <div style="font-size:7.5px;font-weight:800;color:var(--r);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Problem identified</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5;margin-bottom:6px">Community features in other apps felt irrelevant — generic posts with no personal connection. WhatsApp groups existed but formed randomly. Music sharing had no home.</div>
+    <div style="font-size:7.5px;font-weight:800;color:var(--g);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Design solution</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5;margin-bottom:6px">Stories tab. Music tab shows what people near you walked to this week — tap to add to jukebox. Groups tab explains how Tuesday Morning Walkers formed and what value it gives.</div>
+    <div style="font-size:7.5px;font-weight:800;color:var(--n);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Why this screen exists</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5">Community must feel local and music-connected to resonate with this user group. The WhatsApp group formation logic makes the social feature feel organic, not forced.</div>
+  </div>
+</div>
+<div class="pw"><div class="plb">📱 Mobile App</div>
+<div class="ph"><div class="pt"><div class="isl"></div><div class="pb2"><span>9:12</span><span>87%</span></div></div>
+<div class="pc">
+  <div style="display:flex;gap:4px;margin-bottom:4px">
+    <div id="tab-s" style="flex:1;text-align:center;padding:8px;border-radius:9px;background:var(--r);font-size:10.5px;font-weight:700;color:#fff;cursor:pointer" onclick="showTab('s')">💬 Stories</div>
+    <div id="tab-m" style="flex:1;text-align:center;padding:8px;border-radius:9px;background:var(--c2);font-size:10.5px;font-weight:700;color:var(--mu);cursor:pointer" onclick="showTab('m')">🎵 Music</div>
+    <div id="tab-g" style="flex:1;text-align:center;padding:8px;border-radius:9px;background:var(--c2);font-size:10.5px;font-weight:700;color:var(--mu);cursor:pointer" onclick="showTab('g')">👥 Groups</div>
+  </div>
+  <!-- Stories -->
+  <div id="ct-s">
+    <div class="story"><div style="display:flex;align-items:center;gap:8px;margin-bottom:5px"><div class="smav" style="width:30px;height:30px;background:var(--r);font-size:12px">M</div><div style="font-size:12px;font-weight:800">Margaret, 63</div><span class="pill pg" style="margin-left:auto;font-size:8.5px">Today</span></div><div style="font-size:11px;color:var(--mu);line-height:1.5">"Sinatra with Rhythm Sync — music pulled me along without me even realising it. Personal best!"</div><div style="font-size:9.5px;color:var(--mu);margin-top:4px">🎵 Big Band · ❤️ 14 found helpful</div></div>
+    <div class="story"><div style="display:flex;align-items:center;gap:8px;margin-bottom:5px"><div class="smav" style="width:30px;height:30px;background:var(--n);font-size:12px">R</div><div style="font-size:12px;font-weight:800">Robert T., 70</div><span class="pill pn" style="margin-left:auto;font-size:8.5px">Yesterday</span></div><div style="font-size:11px;color:var(--mu);line-height:1.5">"Amber alert saved me before I overdid it. Calm Walk tomorrow!"</div><div style="font-size:9.5px;color:var(--mu);margin-top:4px">🎯 Active Walk · ❤️ 9 helpful</div></div>
+  </div>
+  <!-- Music tab -->
+  <div id="ct-m" style="display:none">
+    <div class="card" style="padding:9px 12px">
+      <div class="sh">What people near you walked to this week</div>
+      <div style="font-size:9.5px;color:var(--mu);margin-bottom:8px;line-height:1.4">Your local Sound Match community. Tap any track to add it to your jukebox.</div>
+      <div style="display:flex;align-items:center;gap:9px;padding:6px 0;border-bottom:1px solid var(--bd)"><div style="width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#2A1808,#6A3010);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">🎷</div><div style="flex:1"><div style="font-size:11.5px;font-weight:700">Fly Me to the Moon</div><div style="font-size:9.5px;color:var(--mu)">Sinatra · walked by 5 people this week</div></div><div style="font-size:9.5px;color:var(--g);font-weight:700;cursor:pointer">Add</div></div>
+      <div style="display:flex;align-items:center;gap:9px;padding:6px 0;border-bottom:1px solid var(--bd)"><div style="width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#0A1828,#1A4858);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">🎤</div><div style="flex:1"><div style="font-size:11.5px;font-weight:700">The Way You Look Tonight</div><div style="font-size:9.5px;color:var(--mu)">Tony Bennett · 3 people</div></div><div style="font-size:9.5px;color:var(--g);font-weight:700;cursor:pointer">Add</div></div>
+      <div style="display:flex;align-items:center;gap:9px;padding:6px 0"><div style="width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#0A1A0A,#1A4A1A);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">🌿</div><div style="flex:1"><div style="font-size:11.5px;font-weight:700">Sydney Morning Birds</div><div style="font-size:9.5px;color:var(--mu)">Nature sounds · 4 people</div></div><div style="font-size:9.5px;color:var(--g);font-weight:700;cursor:pointer">Add</div></div>
+    </div>
+  </div>
+  <!-- Groups tab -->
+  <div id="ct-g" style="display:none">
+    <div class="wacard">
+      <div style="display:flex;align-items:center;gap:9px;margin-bottom:6px"><div class="waico">💬</div><div style="font-size:13px;font-weight:800;color:#1A5C1A">Tuesday Morning Walkers</div></div>
+      <div style="font-size:10.5px;color:#2A7A2A;margin-bottom:8px">6 members · All Big Band era · Coastal Path · 8:30am Tuesdays</div>
+      <div style="background:rgba(255,255,255,.6);border-radius:8px;padding:8px 10px;font-size:10px;color:#1A5C1A;line-height:1.5;margin-bottom:8px">
+        <div style="font-weight:700;margin-bottom:3px">How this group formed:</div>
+        Margaret and 5 others walked the coastal path on Tuesday mornings 3+ times in a row. HeartSync noticed this, created a group and shared a WhatsApp link. They all joined voluntarily.
+        <div style="margin-top:5px;font-weight:700">Why it helps you:</div>
+        Knowing your group is heading out on Tuesday creates gentle accountability — not obligation. Just knowing they're going makes it easier to go yourself.
+      </div>
+      <button style="background:#25D366;border:none;border-radius:9px;padding:9px;width:100%;font-family:var(--F);font-size:12px;font-weight:800;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px">💬 Open WhatsApp Group</button>
+    </div>
+  </div>
+</div>
+<div class="pnav"><div class="ni" onclick="go(5)"><div class="nii">🏠</div><span>Home</span></div><div class="ni" onclick="go(9)"><div class="nii">🎵</div><span>Music</span></div><div class="ni on"><div class="nii">👥</div><span>Social</span></div><div class="ni" onclick="go(24)"><div class="nii">📅</div><span>Plan</span></div></div>
+<div class="phi"></div></div></div></div></div>
+
+<!-- S23 STATS — iOS HEALTH STYLE -->
+<div class="sc" id="s23"><div class="srow">
+<div class="meta"><div class="mn">Screen 23 · Stats — NEW</div><div class="mt">iOS Health inspired design</div><div class="md">Clean white Apple Health-style. Highlights section. HR bar chart with min/max. Rhythm Sync stats. Recent walks list.</div><div class="nb">New — iOS Health reference</div><div style="margin-top:6px;background:#120A04;border-radius:8px;padding:8px 10px;border:1px solid #1E1008">
+    <div style="font-size:7.5px;font-weight:800;color:var(--r);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Problem identified</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5;margin-bottom:6px">No existing screen showed health data in a format familiar to users. iOS Health is a known reference point. Users needed to see HR trends not just single-walk stats.</div>
+    <div style="font-size:7.5px;font-weight:800;color:var(--g);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Design solution</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5;margin-bottom:6px">iOS Health-inspired layout. Summary cards. Highlights section with HR bar chart showing min/max. Rhythm Sync performance card. Recent walks list.</div>
+    <div style="font-size:7.5px;font-weight:800;color:var(--n);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Why this screen exists</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5">Familiarity reduces learning curve. iOS Health style is already trusted by this demographic. Seeing HR trends over time reveals progress that single walks can't show.</div>
+  </div>
+</div>
+<div class="pw"><div class="plb">📱 Mobile App</div>
+<div class="ph"><div class="pt"><div class="isl"></div><div class="pb2"><span>9:15</span><span>87%</span></div></div>
+<div class="pc">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><div style="font-size:18px;font-weight:800;color:var(--tx)">Summary</div><div style="font-size:11px;color:var(--r);font-weight:700">Today</div></div>
+  <div class="scards">
+    <div class="sc2"><div style="font-size:20px;margin-bottom:4px">🚶</div><div class="sc2v">1.5<span style="font-size:10px">km</span></div><div class="sc2l">Distance</div></div>
+    <div class="sc2"><div style="font-size:20px;margin-bottom:4px">❤️</div><div class="sc2v">71<span style="font-size:10px">bpm</span></div><div class="sc2l">Avg HR</div></div>
+    <div class="sc2"><div style="font-size:20px;margin-bottom:4px">⏱</div><div class="sc2v">22<span style="font-size:10px">min</span></div><div class="sc2l">Duration</div></div>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;margin-bottom:6px"><div style="font-size:14px;font-weight:800;color:var(--tx)">Highlights</div><div style="font-size:11.5px;color:var(--n);font-weight:700;cursor:pointer">Show All</div></div>
+  <!-- HR chart card — iOS Health style -->
+  <div class="hcardx">
+    <div style="font-size:10px;font-weight:800;color:var(--re);display:flex;align-items:center;gap:5px;margin-bottom:4px">❤️ Heart Rate: Walk</div>
+    <div style="font-size:12.5px;font-weight:700;color:var(--tx);margin-bottom:6px;line-height:1.4">Your heart rate ranged from 60 to 94 bpm during today's walk</div>
+    <!-- Bar chart -->
+    <div class="hcbars">
+      <div class="hcb" style="height:32%;background:#FFCCCC;opacity:.6"></div><div class="hcb" style="height:40%;background:var(--re);opacity:.7"></div><div class="hcb" style="height:48%;background:var(--re);opacity:.75"></div>
+      <div class="hcb" style="height:55%;background:var(--re);opacity:.8"></div><div class="hcb" style="height:62%;background:var(--re);opacity:.8"></div><div class="hcb" style="height:70%;background:var(--re)"></div>
+      <div class="hcb" style="height:82%;background:var(--am)"></div><div class="hcb" style="height:90%;background:var(--am)"></div>
+      <div class="hcb" style="height:100%;background:var(--re)"></div><div class="hcb" style="height:95%;background:var(--re)"></div>
+      <div class="hcb" style="height:88%;background:var(--am)"></div><div class="hcb" style="height:78%;background:var(--am)"></div>
+      <div class="hcb" style="height:65%;background:var(--re);opacity:.8"></div><div class="hcb" style="height:55%;background:var(--re);opacity:.75"></div>
+      <div class="hcb" style="height:45%;background:var(--re);opacity:.7"></div><div class="hcb" style="height:38%;background:#FFCCCC;opacity:.7"></div>
+      <div class="hcb" style="height:32%;background:#FFCCCC;opacity:.6"></div><div class="hcb" style="height:28%;background:#FFCCCC;opacity:.55"></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:8.5px;color:var(--mu);font-weight:600"><span>Start</span><span>11 min</span><span>End</span></div>
+    <div style="display:flex;justify-content:space-between;margin-top:5px">
+      <div><div style="font-size:11px;font-weight:800;color:var(--re)">MAX 94</div><div style="font-size:8px;color:var(--mu)">bpm</div></div>
+      <div style="text-align:right"><div style="font-size:11px;font-weight:800;color:var(--n)">MIN 60</div><div style="font-size:8px;color:var(--mu)">bpm</div></div>
+    </div>
+    <div style="margin-top:6px;background:var(--gl);border-radius:7px;padding:6px 9px;font-size:10px;color:var(--g);font-weight:600">Safe zone: 55–80 bpm · In zone 89% of the time ✓</div>
+  </div>
+  <!-- Rhythm Sync card -->
+  <div class="hcardx">
+    <div style="font-size:10px;font-weight:800;color:var(--am);margin-bottom:4px">🎯 Rhythm Sync: Active Walk</div>
+    <div style="font-size:12.5px;font-weight:700;color:var(--tx);margin-bottom:7px;line-height:1.4">Music BPM matched your step cadence 96% of the time</div>
+    <div style="display:flex;gap:5px">
+      <div style="flex:1;background:var(--gl);border-radius:8px;padding:8px;text-align:center"><div style="font-size:16px;font-weight:900;color:var(--g)">96%</div><div style="font-size:9px;color:var(--mu)">In Sync</div></div>
+      <div style="flex:1;background:var(--aml);border-radius:8px;padding:8px;text-align:center"><div style="font-size:16px;font-weight:900;color:var(--am)">88</div><div style="font-size:9px;color:var(--mu)">Min BPM</div></div>
+      <div style="flex:1;background:var(--rl);border-radius:8px;padding:8px;text-align:center"><div style="font-size:16px;font-weight:900;color:var(--r)">96</div><div style="font-size:9px;color:var(--mu)">Max BPM</div></div>
+    </div>
+  </div>
+  <!-- Recent walks -->
+  <div style="font-size:13px;font-weight:800;color:var(--tx);margin-top:2px;margin-bottom:5px">Recent Walks</div>
+  <div class="card"><div class="crow"><span class="val" style="font-size:11.5px">Today · Active · Coastal</span><span class="pill pg">89% safe ✓</span></div><div style="font-size:10px;color:var(--mu);margin-top:3px">1.5km · 22min · 71 bpm · 😊</div></div>
+  <div class="card" style="margin-top:5px"><div class="crow"><span class="val" style="font-size:11.5px">Sat · Calm · Coastal</span><span class="pill pg">92% safe ✓</span></div><div style="font-size:10px;color:var(--mu);margin-top:3px">1.2km · 18min · 68 bpm · 😄</div></div>
+</div>
+<div class="pnav"><div class="ni on" onclick="go(5)"><div class="nii">🏠</div><span>Home</span></div><div class="ni" onclick="go(9)"><div class="nii">🎵</div><span>Music</span></div><div class="ni" onclick="go(21)"><div class="nii">👥</div><span>Social</span></div><div class="ni" onclick="go(24)"><div class="nii">📅</div><span>Plan</span></div></div>
+<div class="phi"></div></div></div></div></div>
+
+<!-- S24 WEEKLY PLANNER -->
+<div class="sc" id="s24"><div class="srow">
+<div class="meta"><div class="mn">Screen 24 · Weekly Planner</div><div class="mt">Walk types · Auto-suggested · Streak</div><div class="md">Calendar shows Calm vs Active types. Auto-suggested times. Sound Match members in group walk cards. Streak protection.</div><div style="margin-top:6px;background:#120A04;border-radius:8px;padding:8px 10px;border:1px solid #1E1008">
+    <div style="font-size:7.5px;font-weight:800;color:var(--r);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Problem identified</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5;margin-bottom:6px">Participant 3 found it hard to exercise regularly because of an unpredictable schedule. The app didn't learn when users typically walked or help protect their streak on busy days.</div>
+    <div style="font-size:7.5px;font-weight:800;color:var(--g);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Design solution</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5;margin-bottom:6px">Calendar shows Calm vs Active walk types. Auto-suggested times based on past behaviour. Short 10-minute walk option for busy days. Streak protection with gentle nudge.</div>
+    <div style="font-size:7.5px;font-weight:800;color:var(--n);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Why this screen exists</div>
+    <div style="font-size:8px;color:rgba(255,255,255,.42);line-height:1.5">Habit formation requires routine. By learning the user's pattern and suggesting it, the app removes the weekly decision barrier — the main reason people skip days.</div>
+  </div>
+</div>
+<div class="pw"><div class="plb">📱 Mobile App</div>
+<div class="ph"><div class="pt"><div class="isl"></div><div class="pb2"><span>9:15</span><span>87%</span></div></div>
+<div class="pc">
+  <div class="ttl">This week</div>
+  <div class="cal">
+    <div class="cd dn"><div class="cdd">MON</div><div class="cdn">28</div><div class="cdot" style="background:var(--g)"></div></div>
+    <div class="cd gp td"><div class="cdd">TUE</div><div class="cdn" style="color:var(--r)">29</div><div class="cdot" style="background:var(--r)"></div></div>
+    <div class="cd"><div class="cdd">WED</div><div class="cdn">30</div></div>
+    <div class="cd gp"><div class="cdd">THU</div><div class="cdn">1</div><div class="cdot" style="background:var(--r)"></div></div>
+    <div class="cd"><div class="cdd">FRI</div><div class="cdn">2</div></div>
+    <div class="cd dn"><div class="cdd">SAT</div><div class="cdn">3</div><div class="cdot" style="background:var(--g)"></div></div>
+    <div class="cd"><div class="cdd">SUN</div><div class="cdn">4</div></div>
+  </div>
+  <div style="display:flex;gap:7px;font-size:9.5px;color:var(--mu)"><div style="display:flex;align-items:center;gap:3px"><div style="width:8px;height:8px;border-radius:2px;background:var(--gl)"></div>Calm</div><div style="display:flex;align-items:center;gap:3px"><div style="width:8px;height:8px;border-radius:2px;background:var(--rl)"></div>Active</div></div>
+  <div class="card" style="background:var(--rl);border-color:#E8C4A8">
+    <div class="sh" style="color:var(--rd)">💡 Suggested for you</div>
+    <div style="font-size:11.5px;color:var(--tx);line-height:1.5;margin-top:3px">"You do Active Walks on Tuesdays at 8:30am. 2 Big Band walkers heading out today."</div>
+    <button class="btn bp" style="margin-top:8px;font-size:12px" onclick="go(6)">Start today's walk →</button>
+  </div>
+  <div class="card" style="border-left:3px solid var(--r)">
+    <div class="crow"><span class="val" style="font-size:12px">Tue · Active · 🎷 Big Band</span><span class="pill pp">Today · 8:30am</span></div>
+    <div style="font-size:10px;color:var(--mu);margin-top:3px">Coastal · 1.5km · Rhythm Sync · 2 Sound Match</div>
+  </div>
+  <div class="card" style="border-left:3px solid var(--g)">
+    <div class="crow"><span class="val" style="font-size:12px">Thu · Calm · 🌿 Nature</span><span class="pill pg">Thu · 9:00am</span></div>
+    <div style="font-size:10px;color:var(--mu);margin-top:3px">Park circuit · 1km · Easy</div>
+  </div>
+  <div class="card" style="background:var(--gl);border-color:#B8D8C0;padding:9px 11px">
+    <div style="font-size:11.5px;font-weight:700;color:var(--g)">🔥 3 days from longest streak — Thursday locks it!</div>
+  </div>
+</div>
+<div class="pnav"><div class="ni" onclick="go(5)"><div class="nii">🏠</div><span>Home</span></div><div class="ni" onclick="go(9)"><div class="nii">🎵</div><span>Music</span></div><div class="ni" onclick="go(21)"><div class="nii">👥</div><span>Social</span></div><div class="ni on"><div class="nii">📅</div><span>Plan</span></div></div>
+<div class="phi"></div></div></div></div></div>
+
+</div><!-- /stage -->
+<footer><button class="fb" id="pb" onclick="step(-1)" disabled>← Prev</button><span class="fmd" id="fmd">1 / 24</span><button class="fb go" id="nb" onclick="step(1)">Next →</button></footer>
+<script>
+const NM=['Welcome','Profile 1 — About You','Profile 2 — Heart','Profile 3 — Music','Home Dashboard','Walk Type','Goal Setting','Safety Map — Live Alerts','Jukebox — Simplified','Walk Mode','Group Walk Join','Walking — Green','Walking — Amber','Walking — Red','Emergency SOS','Walking — Recovery','Walk Complete','Post-Walk Mood','Health Tips','Doctor Report','Sound Match','Community','Stats — iOS Health','Weekly Planner'];
+let cur=1;
+function build(){
+  const s=document.getElementById('strip');
+  s.innerHTML=NM.map((n,i)=>`<div class="dw ${i===0?'act':''}" id="dw${i+1}" onclick="go(${i+1})" title="${n}"><div class="dot"></div><div class="dlb">${n.split(' — ')[0].replace(/\d+\s*/,'').trim().substring(0,8)}</div></div>${i<NM.length-1?`<div class="sl" id="sl${i+1}"></div>`:''}`).join('');
+}
+function go(n){
+  document.querySelectorAll('.sc').forEach(s=>s.classList.remove('on'));
+  const sc=document.getElementById('s'+n);if(sc)sc.classList.add('on');
+  document.querySelectorAll('.dw').forEach((d,i)=>{
+    d.classList.remove('act','done');
+    const sl=document.getElementById('sl'+(i+1));
+    if(i+1===n)d.classList.add('act');
+    else if(i+1<n){d.classList.add('done');if(sl)sl.style.background='rgba(196,99,42,.3)'}
+    else if(sl)sl.style.background='';
+  });
+  document.getElementById('cn').textContent=n;
+  document.getElementById('cnm').textContent=NM[n-1];
+  document.getElementById('fmd').textContent=n+' / 24';
+  document.getElementById('pb').disabled=n===1;
+  document.getElementById('nb').disabled=n===24;
+  cur=n;document.getElementById('stage').scrollTo({top:0,behavior:'smooth'});
+}
+function step(d){if(cur+d>=1&&cur+d<=24)go(cur+d)}
+const PL={
+  spotify:{label:'Your Spotify playlists',tiles:[{bg:'linear-gradient(135deg,#2A1808,#6A3010)',ico:'🎷',nm:'Sinatra Walks'},{bg:'linear-gradient(135deg,#0A1828,#1A3858)',ico:'🎤',nm:'Easy Sunday'},{bg:'linear-gradient(135deg,#0A1A0A,#1A4A1A)',ico:'🌿',nm:'Nature Walk'},{bg:'linear-gradient(135deg,#1A0A28,#3A1A58)',ico:'🎸',nm:'My 60s Mix'}]},
+  apple:{label:'Your Apple Music playlists',tiles:[{bg:'linear-gradient(135deg,#280A0A,#680A0A)',ico:'🎶',nm:'Sunday Best'},{bg:'linear-gradient(135deg,#1A0828,#4A1858)',ico:'🎺',nm:'Swing Classics'},{bg:'linear-gradient(135deg,#0A1A28,#0A4858)',ico:'🌊',nm:'Coastal Calm'},{bg:'linear-gradient(135deg,#1A1A0A,#484810)',ico:'🎻',nm:'Mozart Walks'}]}
+};
+function switchSource(src){
+  const sp=document.getElementById('sp-btn');const am=document.getElementById('am-btn');
+  if(!sp||!am)return;
+  if(src==='spotify'){sp.textContent='Connected ✓';sp.className='csb csd';am.textContent='Connect';am.className='csb csc';}
+  else{am.textContent='Connected ✓';am.className='csb csd';sp.textContent='Connect';sp.className='csb csc';}
+  const pl=PL[src];
+  const lbl=document.getElementById('pl-label');const tiles=document.getElementById('pl-tiles');
+  if(lbl)lbl.textContent=pl.label;
+  if(tiles)tiles.innerHTML=pl.tiles.map((t,i)=>`<div class="jpc${i===0?' on':''}"><div class="jpc-art" style="background:${t.bg}">${t.ico}</div><div class="jpc-nm">${t.nm}</div></div>`).join('');
+}
+const moods=['Exhausted','Very tired','Tired','A bit low','Okay','Alright','Feeling good','Energised','Very energised','Fully energised!'];
+function updPost(v){const el=document.getElementById('postOut');if(el)el.textContent=moods[Math.min(9,Math.floor(v/10.1))];}
+function showAlert(){const b=document.getElementById('alertbox');if(b)b.style.display=b.style.display==='none'?'block':'none';}
+function toggleReport(){const b=document.getElementById('reportbox');if(b)b.style.display=b.style.display==='none'?'block':'none';}
+function showTab(t){
+  ['s','m','g'].forEach(x=>{
+    const btn=document.getElementById('tab-'+x);const ct=document.getElementById('ct-'+x);
+    if(btn)btn.style.background=x===t?'var(--r)':'var(--c2)';
+    if(btn)btn.style.color=x===t?'#fff':'var(--mu)';
+    if(ct)ct.style.display=x===t?'block':'none';
+  });
+}
+function selGroup(el,gid){document.getElementById(gid).querySelectorAll('.rb').forEach(b=>b.classList.remove('on'));el.classList.add('on');}
+function switchGoalType(t){
+  document.getElementById('goals-dist').style.display=t==='dist'?'block':'none';
+  document.getElementById('goals-time').style.display=t==='time'?'block':'none';
+  document.getElementById('gt-dist').classList.toggle('on',t==='dist');
+  document.getElementById('gt-time').classList.toggle('on',t==='time');
+}
+function selGoalBtn(el){el.closest('.gg').querySelectorAll('.gb').forEach(b=>b.classList.remove('on'));el.classList.add('on');}
+
+function downloadScreen() {
+  const phone = document.querySelector('.sc.on .ph');
+  if (!phone) return;
+  const screenName = (document.getElementById('cnm').textContent || 'screen').replace(/[^a-zA-Z0-9]/g, '_');
+  const btn = document.querySelector('[onclick="downloadScreen()"]');
+  if (btn) { btn.textContent = '⏳ Saving...'; btn.disabled = true; }
+  
+  if (typeof html2canvas === 'undefined') {
+    alert('html2canvas not loaded yet — try again in a moment');
+    return;
+  }
+  
+  html2canvas(phone, {
+    scale: 2,
+    backgroundColor: null,
+    useCORS: true,
+    allowTaint: true,
+    logging: false
+  }).then(canvas => {
+    const link = document.createElement('a');
+    link.download = 'HeartSync_' + screenName + '.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    if (btn) { btn.innerHTML = '📸 Save screen'; btn.disabled = false; }
+  }).catch(() => {
+    if (btn) { btn.innerHTML = '📸 Save screen'; btn.disabled = false; }
+  });
+}
+
+// Fix mouse wheel scrolling — prevent pc from blocking stage scroll when at limits
+document.addEventListener('DOMContentLoaded', function() {
+  document.addEventListener('wheel', function(e) {
+    var pc = e.target.closest('.pc');
+    if (pc) {
+      var atTop = pc.scrollTop === 0;
+      var atBottom = pc.scrollTop + pc.clientHeight >= pc.scrollHeight - 1;
+      if ((e.deltaY < 0 && atTop) || (e.deltaY > 0 && atBottom)) {
+        // At scroll limit — let the stage scroll instead
+        return;
+      }
+      // Can scroll within phone — consume the event
+      e.stopPropagation();
+    }
+  }, {passive: true});
+});
+
+build();
+</script>
+-e 
+</body>
+</html>
